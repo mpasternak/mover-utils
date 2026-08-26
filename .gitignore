@@ -1,0 +1,8 @@
+raw/
+parquet/
+extracted/
+tmp/
+.venv/
+*.pyc
+__pycache__/
+.netrc

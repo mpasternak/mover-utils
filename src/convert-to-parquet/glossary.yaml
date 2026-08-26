@@ -1,0 +1,114 @@
+# Znaczenia kolumn i parametrow. Utrzymywany RECZNIE, wciagany przez catalog.py.
+# catalog.py nadpisuje statystyki, ale nigdy tego pliku.
+
+columns:
+  sis_vitals.HRe:      tetno liczone z EKG (uderzenia/min)
+  sis_vitals.HRp:      tetno liczone z pulsoksymetru (uderzenia/min) - niezalezne od HRe
+  sis_vitals.nSBP:     cisnienie skurczowe NIEinwazyjne, mankiet (mmHg)
+  sis_vitals.nMAP:     cisnienie srednie NIEinwazyjne (mmHg)
+  sis_vitals.nDBP:     cisnienie rozkurczowe NIEinwazyjne (mmHg)
+  sis_vitals.SP02:     saturacja krwi tlenem (%)
+  sis_observations.SBP_ART:  cisnienie skurczowe INWAZYJNE, linia tetnicza promieniowa (mmHg)
+  sis_observations.MAP_ART:  cisnienie srednie inwazyjne, linia promieniowa (mmHg)
+  sis_observations.DBP_ART:  cisnienie rozkurczowe inwazyjne, linia promieniowa (mmHg)
+  sis_observations.SBP_FEM:  cisnienie skurczowe z linii udowej (mmHg)
+  sis_observations.MAP_FEM:  cisnienie srednie z linii udowej (mmHg)
+  sis_observations.DBP_FEM:  cisnienie rozkurczowe z linii udowej (mmHg)
+  sis_observations.CVPm:     osrodkowe cisnienie zylne, srednie (mmHg)
+  sis_observations.PAPs:     cisnienie skurczowe w tetnicy plucnej (mmHg)
+  sis_observations.PAPm:     cisnienie srednie w tetnicy plucnej (mmHg)
+  sis_observations.PAPd:     cisnienie rozkurczowe w tetnicy plucnej (mmHg)
+  sis_observations.LAPm:     cisnienie srednie w lewym przedsionku (mmHg)
+  sis_observations.ICPm:     cisnienie wewnatrzczaszkowe, srednie (mmHg)
+  sis_observations.CO:       rzut serca / cardiac output (l/min)
+  sis_observations.SVV:      zmiennosc objetosci wyrzutowej, wskaznik odpowiedzi na plyny (%)
+  sis_observations.Cer_ox_r: oksymetria mozgowa, polkula prawa (%)
+  sis_observations.Cer_ox_l: oksymetria mozgowa, polkula lewa (%)
+  sis_observations.TOF:      train-of-four, glebokosc zwiotczenia miesniowego (0-4)
+  sis_observations.Temp:     temperatura, kanal 1
+  sis_observations.Temp2:    temperatura, kanal 2
+  sis_ventilator.Agent:    kod anestetyku wziewnego. S=sewofluran, D=desfluran, I=izofluran, N=brak
+  sis_ventilator.Agent_Fi: stezenie WDECHOWE anestetyku wziewnego (%)
+  sis_ventilator.Agent_Et: stezenie KONCOWO-WYDECHOWE anestetyku - odpowiada glebokosci znieczulenia (%)
+  sis_ventilator.ETC02:    koncowo-wydechowy CO2, kapnometria (mmHg)
+  sis_ventilator.FIC02:    wdechowy CO2 - podwyzszony oznacza zwrotne oddychanie (mmHg)
+  sis_ventilator.TV:       objetosc oddechowa / tidal volume (ml)
+  sis_ventilator.RR:       czestosc oddechow (/min)
+  sis_ventilator.PEEP:     dodatnie cisnienie koncowo-wydechowe (cmH2O)
+  sis_ventilator.PIP:      szczytowe cisnienie wdechowe (cmH2O)
+  sis_ventilator.FIN20:    wdechowy podtlenek azotu N2O (%) - mimo zapisu "N20" chodzi o N2O
+  sis_ventilator.ETN20:    koncowo-wydechowy podtlenek azotu N2O (%)
+  sis_ventilator.FI02:     wdechowy tlen FiO2 (%)
+  sis_ventilator.ET02:     koncowo-wydechowy tlen (%)
+  sis_medication.End_time: wypelniony => wlew ciagly, a Dose to dawka SKUMULOWANA za okno; pusty => bolus
+  cohort.LOG_ID:  klucz operacji EPIC (zdeduplikowany); laczy z intraop_* i epic_*
+  cohort.MRN:     klucz pacjenta EPIC; laczy z epic_history, epic_coding
+  cohort.age_years: wiek w latach, uciety na 90 (deidentyfikacja HIPAA)
+
+parameters:   # FLO_MEAS_NAME w intraop_measurements
+  UC ANE HEART RATE:                       {meaning: tetno z monitora anestezjologicznego (/min)}
+  UC ANE R PULSE OXIMETRY:                 {meaning: saturacja SpO2 (%)}
+  UC ANE R VENT ETCO2:                     {meaning: koncowo-wydechowy CO2 (mmHg)}
+  UC ANE R FIO2:                           {meaning: wdechowy tlen FiO2 (%)}
+  UCI ANE R ETO2:                          {meaning: koncowo-wydechowy tlen (%)}
+  UC ANE R VENT PEEP:                      {meaning: PEEP (cmH2O)}
+  UC ANE R VENT PIP OBSERVED:              {meaning: szczytowe cisnienie wdechowe (cmH2O)}
+  UC ANE R VENT TIDAL VOLUME OBSERVED:     {meaning: zmierzona objetosc oddechowa (ml)}
+  UCI ANE R SET TV:                        {meaning: NASTAWIONA objetosc oddechowa (ml) - nastawa, nie pomiar}
+  UC ANE R SET RESP RATE:                  {meaning: NASTAWIONA czestosc oddechow - nastawa, nie pomiar}
+  UCI ANE R EXPIRED MINUTE VOLUME (MV):    {meaning: wentylacja minutowa (l/min)}
+  UC ANE R AGENTS SEVOFLURANE:             {meaning: sewofluran KONCOWO-WYDECHOWY (%) - glebokosc znieczulenia}
+  UCI ANE R SEVOFLURANE INSPIRED:          {meaning: sewofluran WDECHOWY (%)}
+  UC ANE R AGENTS DESFLURANE:              {meaning: desfluran koncowo-wydechowy (%)}
+  UCI ANE R AGENTS DESFLURANE INSPIRED:    {meaning: desfluran wdechowy (%)}
+  UC ANE R AGENTS ISOFLURANE:              {meaning: izofluran koncowo-wydechowy (%)}
+  UCI ANE R ISOFLURANE INSPIRED:           {meaning: izofluran wdechowy (%)}
+  UCI ANE GAS ANALYZER N2O ETN20:          {meaning: koncowo-wydechowy podtlenek azotu (%)}
+  UCI ANE R FIN20:                         {meaning: wdechowy podtlenek azotu (%)}
+  UC ANE R 02 FLOWRATE:                    {meaning: przeplyw tlenu w swiezych gazach (l/min)}
+  UC ANE R AGENTS AIR:                     {meaning: przeplyw powietrza w swiezych gazach (l/min)}
+  UC ANE R TEMPERATURE:
+    meaning: temperatura pacjenta
+    warning: JEDNOSTKA TO FAHRENHEIT (mediana 97.0 = 36.1 C). Kolumna UNITS jest pusta.
+  UC ANE R ARTERIAL LINE - ART:
+    meaning: cisnienie z linii tetniczej, zapis skurczowe/rozkurczowe
+    warning: TEKST "107/58", nie liczba - meas_num jest NULL. Najczestsza wartosc "0/0" = artefakt braku sygnalu.
+  UC ANE R ARTERIAL LINE MAP - ART:        {meaning: srednie cisnienie tetnicze z linii tetniczej (mmHg) - numeryczne}
+  ANESTHESIA BLOOD PRESSURE:
+    meaning: cisnienie nieinwazyjne z monitora anestezjologicznego
+    warning: TEKST "97/55", nie liczba - meas_num jest NULL.
+  BLOOD PRESSURE:
+    meaning: cisnienie nieinwazyjne (przeplyw pielegniarski)
+    warning: TEKST "114/56", nie liczba.
+  UC ANE R BLOOD PRESSURE - MAP:           {meaning: srednie cisnienie nieinwazyjne (mmHg) - numeryczne}
+  MODEL R MAP CUFF:                        {meaning: srednie cisnienie z mankietu (mmHg)}
+  UC MAX SYSTOLIC BP:                      {meaning: maksymalne skurczowe w oknie (wyliczane, Custom Formula Data)}
+  UC MIN SYSTOLIC BP:                      {meaning: minimalne skurczowe w oknie (wyliczane)}
+  UC MAX DIASTOLIC BP:                     {meaning: maksymalne rozkurczowe w oknie (wyliczane)}
+  UC MIN DIASTOLIC BP:                     {meaning: minimalne rozkurczowe w oknie (wyliczane)}
+  UCI ANE R ETCO2RR:
+    meaning: czestosc oddechow liczona z krzywej kapnograficznej (/min)
+    warning: kolumna UNITS mowi "ml/min", ale mediana 13 i p95 19 to czestosc oddechow, nie przeplyw.
+  UCI ANE R PULMONARY ARTERY WEDGE PRESSURE:
+    meaning: NAZWA NIEWIARYGODNA - nie uzywac jako cisnienia zaklinowania
+    warning: >
+      Obecne w 54845 operacjach (95% kohorty), a cewnik Swana-Ganza zaklada sie w ulamku zabiegow.
+      Mediana 10, p95 16, kanal sasiaduje z PEEP (5) i PIP (18) - to uklada sie w SREDNIE CISNIENIE
+      W DROGACH ODDECHOWYCH. Hipoteza niepotwierdzona zrodlowo; zweryfikowac przed uzyciem.
+  UC ANE R AGENTS NITRIC OXIDE:
+    meaning: NAZWA NIEWIARYGODNA - kanal przeplywu gazu
+    warning: >
+      Tlenek azotu (NO) dawkuje sie w ppm i stosuje rzadko, a tu jest w 53115 operacjach z mediana
+      1.0 L/min. Rownoczesnie oba kanaly podtlenku azotu (FIN20, ETN20) maja mediane 0.
+      Kanal wewnetrznie sprzeczny - traktowac jako niewiarygodny.
+  UCI ANE R FICO2:                         {meaning: wdechowy CO2 (mmHg) - podwyzszony sugeruje zwrotne oddychanie}
+  IP R OXYGEN DEVICE:                      {meaning: rodzaj tlenoterapii (tekst - Simple mask, ETT, NC, None Room air)}
+  IP R CARDIAC RHYTHM (SPECIFICS):         {meaning: rytm serca opisowo (tekst)}
+  UC R PAIN INTENSITY/SCORE:               {meaning: natezenie bolu w skali 0-10}
+  PULSE:                                   {meaning: tetno z przeplywu pielegniarskiego (/min)}
+  PULSE OXIMETRY:                          {meaning: SpO2 z przeplywu pielegniarskiego (%)}
+  RESPIRATIONS:                            {meaning: czestosc oddechow z przeplywu pielegniarskiego (/min)}
+  UC ANE R RESPIRATIONS:                   {meaning: czestosc oddechow z monitora anestezjologicznego (/min)}
+
+# Uwaga ogolna: FLO_NAME "Devices Testing Template" NIE oznacza danych testowych - to nazwa
+# szablonu Epica, pod ktorym zapisuje sie wiekszosc pomiarow z aparatu do znieczulenia.

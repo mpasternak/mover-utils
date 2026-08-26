@@ -1,0 +1,3558 @@
+dataset: MOVER (Medical Informatics Operating Room Vitals and Events Repository)
+source: UC Irvine Medical Center, https://mover.ics.uci.edu/
+root: /Volumes/SSD/MOVER
+format: Apache Parquet + ZSTD
+generated: 2026-08-26 11:13
+engine_hint: 'duckdb: SELECT * FROM read_parquet(''<root>/parquet/<path>'')'
+tables:
+- name: cohort
+  path: cohort.parquet
+  files: 1
+  rows: 64354
+  size_mb: 3.6
+  grain: jedna operacja (LOG_ID)
+  description: 'Kohorta operacji EPIC: demografia, typ znieczulenia, ASA, zabieg, znaczniki czasu. Jednostki
+    przeliczone na metryczne, LOG_ID zdeduplikowany.'
+  columns:
+  - name: LOG_ID
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 64354
+    meaning: klucz operacji EPIC (zdeduplikowany); laczy z intraop_* i epic_*
+  - name: MRN
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 39683
+    meaning: klucz pacjenta EPIC; laczy z epic_history, epic_coding
+  - name: anes_type
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 11
+    kind: free_text
+  - name: asa
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 7
+    kind: vocabulary
+    values:
+    - v: Severe Systemic Disease
+      n: 29449
+    - v: Mild Systemic Disease
+      n: 18068
+    - v: ''
+      n: 6809
+    - v: Incapacitating Disease
+      n: 6370
+    - v: Healthy
+      n: 2960
+    - v: Moribund
+      n: 657
+    - v: Brain Dead
+      n: 41
+  - name: asa_code
+    type: DOUBLE
+    null_pct: 10.58
+    distinct: 6
+    min: '1.0'
+    max: '6.0'
+  - name: procedure_nm
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 1769
+    kind: free_text
+  - name: sex
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 3
+    kind: vocabulary
+    values:
+    - v: Male
+      n: 34214
+    - v: Female
+      n: 30139
+    - v: Unknown
+      n: 1
+  - name: age_years
+    type: DOUBLE
+    null_pct: 0.0
+    distinct: 74
+    min: '17.0'
+    max: '90.0'
+    meaning: wiek w latach, uciety na 90 (deidentyfikacja HIPAA)
+  - name: weight_kg
+    type: DOUBLE
+    null_pct: 3.67
+    distinct: 3760
+    min: '22.999665855'
+    max: '296.296783715'
+  - name: height_cm
+    type: DOUBLE
+    null_pct: 19.97
+    distinct: 42
+    min: '88.9'
+    max: '248.92000000000002'
+  - name: icu_flag
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 2
+    kind: vocabulary
+    values:
+    - v: 'No'
+      n: 35784
+    - v: 'Yes'
+      n: 28570
+  - name: los_days
+    type: DOUBLE
+    null_pct: 0.02
+    distinct: 124
+    min: '0.0'
+    max: '244.0'
+  - name: discharge_disp
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 37
+    kind: free_text
+  - name: patient_class
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 3
+    kind: vocabulary
+    values:
+    - v: Inpatient Admission
+      n: 27297
+    - v: Hospital Outpatient Surgery
+      n: 23284
+    - v: Hospital Inpatient Surgery
+      n: 13773
+  - name: in_or
+    type: TIMESTAMP
+    null_pct: 9.95
+    distinct: 53101
+    min: 2017-11
+    max: 2023-08
+  - name: out_or
+    type: TIMESTAMP
+    null_pct: 10.05
+    distinct: 56752
+    min: 2017-11
+    max: 2023-08
+  - name: an_start
+    type: TIMESTAMP
+    null_pct: 11.36
+    distinct: 52309
+    min: 2017-11
+    max: 2023-08
+  - name: an_stop
+    type: TIMESTAMP
+    null_pct: 11.38
+    distinct: 55913
+    min: 2017-11
+    max: 2023-08
+  - name: hosp_admit
+    type: TIMESTAMP
+    null_pct: 0.0
+    distinct: 50954
+    min: 2017-11
+    max: 2023-08
+  - name: hosp_disch
+    type: TIMESTAMP
+    null_pct: 0.02
+    distinct: 50825
+    min: 2017-11
+    max: 2023-09
+- name: epic_medications
+  path: epic/patient_medications.parquet
+  files: 1
+  rows: 27961524
+  size_mb: 314.1
+  grain: jedno zdarzenie MAR
+  description: Rejestr podan lekow (MAR) z calej hospitalizacji. Faza w RECORD_TYPE, typ zdarzenia w MAR_ACTION_NM.
+  columns:
+  - name: ENC_TYPE_C
+    type: VARCHAR
+    null_pct: 0.0
+    distinct_approx: 7
+    kind: numeric
+    numeric_summary:
+      min: 3.0
+      median: 3.0
+      max: 314.0
+  - name: ENC_TYPE_NM
+    type: VARCHAR
+    null_pct: 0.0
+    distinct_approx: 6
+    kind: vocabulary
+    values:
+    - v: Hospital Encounter
+      n: 25519781
+    - v: Anesthesia
+      n: 2441326
+    - v: Infusion Ctr Visit
+      n: 206
+    - v: Office Visit
+      n: 176
+    - v: Consultation
+      n: 30
+    - v: Nurse Only
+      n: 3
+    - v: Procedure Visit
+      n: 2
+  - name: LOG_ID
+    type: VARCHAR
+    null_pct: 0.0
+    distinct_approx: 73394
+  - name: MRN
+    type: VARCHAR
+    null_pct: 0.0
+    distinct_approx: 33195
+  - name: ORDERING_DATE
+    type: VARCHAR
+    null_pct: 0.0
+    distinct_approx: 2405
+    kind: timestamp
+    range_month:
+    - 2017-11
+    - 2023-08
+  - name: ORDER_CLASS_NM
+    type: VARCHAR
+    null_pct: 0.0
+    distinct_approx: 5
+    kind: vocabulary
+    values:
+    - v: Inpatient
+      n: 27100262
+    - v: ePrescribe
+      n: 779852
+    - v: ''
+      n: 45850
+    - v: Normal
+      n: 34973
+    - v: Security Rx Print
+      n: 587
+  - name: MEDICATION_ID
+    type: VARCHAR
+    null_pct: 0.0
+    distinct_approx: 4588
+    kind: id
+  - name: DISPLAY_NAME
+    type: VARCHAR
+    null_pct: 0.0
+    distinct_approx: 23507
+  - name: MEDICATION_NM
+    type: VARCHAR
+    null_pct: 0.0
+    distinct_approx: 4217
+    kind: free_text
+  - name: START_DATE
+    type: VARCHAR
+    null_pct: 0.0
+    distinct_approx: 2405
+    kind: timestamp
+    range_month:
+    - ''
+    - 2023-08
+  - name: END_DATE
+    type: VARCHAR
+    null_pct: 0.0
+    distinct_approx: 2405
+    kind: timestamp
+    range_month:
+    - ''
+    - 2039-05
+  - name: ORDER_STATUS_NM
+    type: VARCHAR
+    null_pct: 0.0
+    distinct_approx: 10
+    kind: vocabulary
+    values:
+    - v: Discontinued
+      n: 25479951
+    - v: Completed
+      n: 1562599
+    - v: Dispensed
+      n: 638390
+    - v: Verified
+      n: 232018
+    - v: Sent
+      n: 38688
+    - v: 0 Discontinued
+      n: 9336
+    - v: Canceled
+      n: 316
+    - v: ''
+      n: 185
+    - v: 0 Dispensed
+      n: 41
+  - name: RECORD_TYPE
+    type: VARCHAR
+    null_pct: 0.0
+    distinct_approx: 4
+    kind: vocabulary
+    values:
+    - v: POST-OP
+      n: 14421690
+    - v: PRE-OP
+      n: 8398581
+    - v: ''
+      n: 3479335
+    - v: INTRA-OP
+      n: 1661918
+  - name: MAR_ACTION_NM
+    type: VARCHAR
+    null_pct: 0.0
+    distinct_approx: 49
+    kind: vocabulary
+    values:
+    - v: Given
+      n: 13558415
+    - v: Rate Verify
+      n: 2902525
+    - v: New Bag
+      n: 2672683
+    - v: Missed
+      n: 1908063
+    - v: MAR Unhold
+      n: 1641579
+    - v: MAR Hold
+      n: 1574579
+    - v: Rate Change
+      n: 1177236
+    - v: Automatically Held
+      n: 561768
+    - v: Stopped
+      n: 409435
+    - v: Due
+      n: 266927
+    - v: Fluid - Given by Anesthesia
+      n: 165944
+    - v: See Alternative
+      n: 161156
+    - v: Canceled Entry
+      n: 137742
+    - v: Rate Change Dual Sign
+      n: 126767
+    - v: Restarted
+      n: 120348
+    - v: Patch Applied
+      n: 113951
+    - v: Held
+      n: 113533
+    - v: Patch Removed
+      n: 103134
+    - v: Manual MAR Hold
+      n: 68455
+    - v: Bolus From Bag
+      n: 64479
+    - v: Given by Other
+      n: 48567
+    - v: Completed
+      n: 14503
+    - v: Bolus
+      n: 12578
+    - v: Paused
+      n: 9738
+    - v: Given in incremental doses
+      n: 6366
+  - name: MED_ACTION_TIME
+    type: VARCHAR
+    null_pct: 0.0
+    distinct_approx: 2465710
+  - name: ADMIN_SIG
+    type: VARCHAR
+    null_pct: 0.0
+    distinct_approx: 5454
+    kind: numeric
+    numeric_summary:
+      min: 0.0
+      median: 17.2
+      max: 37150200.0
+  - name: DOSE_UNIT_NM
+    type: VARCHAR
+    null_pct: 0.0
+    distinct_approx: 93
+    kind: vocabulary
+    top_values:
+    - v: mg
+      n: 12119158
+    - v: ''
+      n: 3400337
+    - v: mL
+      n: 2359251
+    - v: Units
+      n: 1805825
+    - v: g
+      n: 1011808
+    - v: mcg/min
+      n: 898930
+    - v: mcg
+      n: 815427
+    - v: mcg/kg/min
+      n: 807286
+    - v: Units/hr
+      n: 558290
+    - v: mcg/hr
+      n: 541830
+    - v: drop
+      n: 497811
+    - v: tablet
+      n: 494390
+    - v: Application
+      n: 472413
+    - v: mcg/kg/hr
+      n: 383485
+    - v: mL/hr
+      n: 365077
+  - name: MED_ROUTE_NM
+    type: VARCHAR
+    null_pct: 0.0
+    distinct_approx: 110
+    kind: vocabulary
+    top_values:
+    - v: IntraVENOUS
+      n: 12426573
+    - v: Oral
+      n: 7876071
+    - v: Subcutaneous
+      n: 1906313
+    - v: NG Tube
+      n: 821226
+    - v: Topical
+      n: 798310
+    - v: Nebulization
+      n: 574820
+    - v: Both Eyes
+      n: 517643
+    - v: Each Naris
+      n: 388841
+    - v: CRRT Circuit
+      n: 382634
+    - v: G Tube
+      n: 307359
+    - v: Transdermal
+      n: 284290
+    - v: Mouth/Throat
+      n: 283833
+    - v: Inhalation
+      n: 178745
+    - v: IntraMUSCULAR
+      n: 147144
+    - v: Rectal
+      n: 118652
+- name: epic_labs
+  path: epic/patient_labs.parquet
+  files: 1
+  rows: 29079344
+  size_mb: 198.2
+  grain: jeden wynik badania
+  description: Wyniki laboratoryjne.
+  columns:
+  - name: LOG_ID
+    type: VARCHAR
+    null_pct: 0.0
+    distinct_approx: 60943
+  - name: MRN
+    type: VARCHAR
+    null_pct: 0.0
+    distinct_approx: 29694
+  - name: ENC_TYPE_NM
+    type: VARCHAR
+    null_pct: 0.0
+    distinct_approx: 1
+    kind: vocabulary
+    values:
+    - v: Hospital Encounter
+      n: 29079344
+  - name: Lab Code
+    type: VARCHAR
+    null_pct: 0.0
+    distinct_approx: 1410
+    kind: vocabulary
+    top_values:
+    - v: 2951-2
+      n: 747134
+    - v: 3094-0
+      n: 727832
+    - v: 2160-0
+      n: 724536
+    - v: 2823-3
+      n: 699978
+    - v: 2345-7
+      n: 696107
+    - v: 17861-6
+      n: 680486
+    - v: 48642-3
+      n: 679425
+    - v: 48643-1
+      n: 679425
+    - v: 2028-9
+      n: 679176
+    - v: 2075-0
+      n: 679176
+    - v: 33037-3
+      n: 679145
+    - v: 20570-8
+      n: 670931
+    - v: 26515-7
+      n: 659619
+    - v: 30350-3
+      n: 655546
+    - v: 33256-9
+      n: 652883
+  - name: Lab Name
+    type: VARCHAR
+    null_pct: 0.0
+    distinct_approx: 1233
+    kind: free_text
+  - name: Observation Value
+    type: VARCHAR
+    null_pct: 0.0
+    distinct_approx: 18778
+  - name: Measurement Units
+    type: VARCHAR
+    null_pct: 0.0
+    distinct_approx: 144
+    kind: vocabulary
+    top_values:
+    - v: Unknown
+      n: 4819392
+    - v: mmol/L
+      n: 4448869
+    - v: '%'
+      n: 4017743
+    - v: mg/dL
+      n: 3706967
+    - v: THOUS/MCL
+      n: 3551799
+    - v: G/DL
+      n: 1867656
+    - v: FL
+      n: 1302376
+    - v: MG/DL
+      n: 953715
+    - v: U/L
+      n: 764670
+    - v: MMHG
+      n: 666242
+    - v: MILL/MCL
+      n: 651235
+    - v: PG
+      n: 651188
+    - v: SEC
+      n: 500209
+    - v: MMOL/L
+      n: 383730
+    - v: '#/HPF'
+      n: 114106
+  - name: Reference Range
+    type: VARCHAR
+    null_pct: 0.0
+    distinct_approx: 641
+    kind: vocabulary
+    top_values:
+    - v: Unknown
+      n: 7719489
+    - v: 7-25
+      n: 731058
+    - v: 136-145
+      n: 730471
+    - v: 3.5-5.1
+      n: 683316
+    - v: 8.6-10.3
+      n: 680486
+    - v: 98-107
+      n: 679176
+    - v: 2-12
+      n: 679145
+    - v: 21-31
+      n: 678659
+    - v: 150-400
+      n: 659128
+    - v: 4.0-10.5
+      n: 652297
+    - v: 81.5-97.0
+      n: 651233
+    - v: 32.0-35.5
+      n: 651189
+    - v: 27.0-33.5
+      n: 651188
+    - v: 11.6-14.4
+      n: 651151
+    - v: 7.2-11.7
+      n: 651143
+  - name: Abnormal Flag
+    type: VARCHAR
+    null_pct: 0.0
+    distinct_approx: 6
+    kind: vocabulary
+    values:
+    - v: N
+      n: 18578102
+    - v: L
+      n: 5320856
+    - v: H
+      n: 4826661
+    - v: ''
+      n: 201610
+    - v: LL
+      n: 82468
+    - v: HH
+      n: 69647
+  - name: Collection Datetime
+    type: VARCHAR
+    null_pct: 0.0
+    distinct_approx: 834965
+- name: epic_coding
+  path: epic/patient_coding.parquet
+  files: 1
+  rows: 2033948
+  size_mb: 13.4
+  grain: jeden kod
+  description: Kody rozliczeniowe ICD-10-CM / rozpoznania.
+  columns:
+  - name: MRN
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 42526
+  - name: SOURCE_KEY
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 7
+    kind: id
+  - name: SOURCE_NAME
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 8
+    kind: free_text
+  - name: NAME
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 34351
+  - name: REF_BILL_CODE_SET_NAME
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 3
+    kind: vocabulary
+    values:
+    - v: ICD-10-CM
+      n: 1044549
+    - v: ''
+      n: 622985
+    - v: ICD-10-PCS
+      n: 366414
+  - name: REF_BILL_CODE
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 29326
+- name: epic_history
+  path: epic/patient_history.parquet
+  files: 1
+  rows: 970741
+  size_mb: 5.3
+  grain: jedno rozpoznanie
+  description: Historia chorob pacjenta.
+  columns:
+  - name: mrn
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 43547
+  - name: diagnosis_code
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 6051
+  - name: dx_name
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 59056
+- name: epic_visit
+  path: epic/patient_visit.parquet
+  files: 1
+  rows: 219257
+  size_mb: 2.3
+  grain: jedno rozpoznanie wizyty
+  description: Rozpoznania powiazane z wizyta.
+  columns:
+  - name: LOG_ID
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 55912
+  - name: mrn
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 42116
+  - name: diagnosis_code
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 3605
+    kind: numeric
+    numeric_summary:
+      min: 8.45
+      median: 530.4
+      max: 999.9
+  - name: dx_name
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 25331
+- name: epic_lda
+  path: epic/patient_lda.parquet
+  files: 1
+  rows: 465801
+  size_mb: 14.2
+  grain: jedna linia/dren/drogi oddechowe
+  description: 'Linie, dreny, rurki: rodzaj, miejsce, czas zalozenia i usuniecia.'
+  columns:
+  - name: LOG_ID
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 61798
+  - name: MRN
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 36979
+  - name: description
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 87791
+  - name: properties_display
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 76938
+  - name: site
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 452
+    kind: vocabulary
+    top_values:
+    - v: ''
+      n: 178572
+    - v: Standard (Latex)
+      n: 48569
+    - v: Antecubital
+      n: 34530
+    - v: Forearm
+      n: 28973
+    - v: Hand
+      n: 28099
+    - v: Arm
+      n: 20363
+    - v: Temperature probe
+      n: 13839
+    - v: Wrist
+      n: 9772
+    - v: Right nostril
+      n: 6551
+    - v: Femoral
+      n: 6349
+    - v: Standard (Latex);Temperature probe
+      n: 6258
+    - v: Internal jugular
+      n: 5464
+    - v: Left nostril
+      n: 5448
+    - v: Radial
+      n: 5196
+    - v: Abdomen
+      n: 4729
+  - name: placement_instant
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 158717
+  - name: removal_instant
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 153674
+  - name: flo_meas_name
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 98
+    kind: vocabulary
+    top_values:
+    - v: PERIPHERAL IV (PIV)
+      n: 122841
+    - v: INDWELLING URINARY CATHETER
+      n: 84657
+    - v: INCISION
+      n: 84504
+    - v: IMPAIRED SKIN INTEGRITY
+      n: 22462
+    - v: WOUND VAC
+      n: 19120
+    - v: CLOSED/SUCTION DRAIN
+      n: 17886
+    - v: NASOGASTRIC TUBE
+      n: 17066
+    - v: PRESSURE ULCER INJURY
+      n: 12953
+    - v: EXTERNAL URINARY CATHETER
+      n: 11587
+    - v: CHEST TUBE
+      n: 8596
+    - v: TRAUMATIC/BURN  INJURY
+      n: 7387
+    - v: CVC TRIPLE LUMEN
+      n: 5902
+    - v: NON-SURGICAL AIRWAY
+      n: 5811
+    - v: HEMODIALYSIS/PHERESIS CATHETER ACCESS
+      n: 5575
+    - v: ARTERIAL LINE (ART)
+      n: 5563
+  - name: Line_Group_Name
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 16
+    kind: vocabulary
+    values:
+    - v: Drain
+      n: 124082
+    - v: PIV Line
+      n: 123806
+    - v: Wound
+      n: 120856
+    - v: Urinary Drainage
+      n: 42425
+    - v: CVC Line
+      n: 13282
+    - v: Airway
+      n: 8374
+    - v: Wound Therapy
+      n: 8242
+    - v: ART Line
+      n: 7608
+    - v: Pressure Ulcer Injury
+      n: 6486
+    - v: PICC Line
+      n: 5155
+    - v: Line Type
+      n: 3874
+    - v: Epidural Line
+      n: 1110
+    - v: Nasogastric/Orogastric tube
+      n: 225
+    - v: ''
+      n: 215
+    - v: Extravasation
+      n: 52
+    - v: Intraosseous Line
+      n: 9
+- name: epic_procedure_events
+  path: epic/patient_procedure_events.parquet
+  files: 1
+  rows: 640223
+  size_mb: 6.0
+  grain: jedno zdarzenie
+  description: Zdarzenia okolooperacyjne z nazwa i czasem.
+  columns:
+  - name: LOG_ID
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 43600
+  - name: MRN
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 28316
+  - name: EVENT_DISPLAY_NAME
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 90
+    kind: free_text
+  - name: EVENT_TIME
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 406848
+  - name: NOTE_TEXT
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 80
+    kind: free_text
+- name: epic_post_op_complications
+  path: epic/patient_post_op_complications.parquet
+  files: 1
+  rows: 203945
+  size_mb: 1.9
+  grain: jedno powiklanie
+  description: Powiklania pooperacyjne.
+  columns:
+  - name: LOG_ID
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 64214
+  - name: MRN
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 36985
+  - name: Element_Name
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 12
+    kind: vocabulary
+    values:
+    - v: AN AQI POST-OP COMPLICATIONS
+      n: 200139
+    - v: ANE POST OP COMPLICATION OTHER
+      n: 1094
+    - v: AN POST-OP COMPLICATION CARDIOVASCULAR
+      n: 866
+    - v: ANE POST OP COMPLICATION RESPIRATORY
+      n: 748
+    - v: AN POST-OP COMPLICATION AIRWAY
+      n: 375
+    - v: AN POST-OP COMPLICATION METABOLIC
+      n: 154
+    - v: AN POST-OP COMPLICATION NEUROLOGICAL
+      n: 147
+    - v: AN POST-OP COMPLICATION ADMINISTRATIVE
+      n: 118
+    - v: AN POST-OP COMPLICATION INJURY/INFECTION
+      n: 117
+    - v: AN POST-OP COMPLICATION MEDICATION
+      n: 94
+    - v: ANE POST OP COMPLICATION REGIONAL
+      n: 61
+    - v: AN POST-OP COMPLICATION CHRONIC PAIN
+      n: 32
+  - name: CONTEXT_NAME
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 3
+    kind: vocabulary
+    values:
+    - v: ENCOUNTER
+      n: 174665
+    - v: ORDER
+      n: 16071
+    - v: NOTE
+      n: 13209
+  - name: Element_abbr
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 12
+    kind: vocabulary
+    values:
+    - v: AN Post-op Complications
+      n: 200139
+    - v: Other
+      n: 1094
+    - v: Cardiovascular
+      n: 866
+    - v: Respiratory
+      n: 748
+    - v: Airway
+      n: 375
+    - v: Metabolic
+      n: 154
+    - v: Neurological
+      n: 147
+    - v: Administrative
+      n: 118
+    - v: Injury/Infection
+      n: 117
+    - v: Medication
+      n: 94
+    - v: Regional
+      n: 61
+    - v: Chronic Pain
+      n: 32
+  - name: SMRTDTA_ELEM_VALUE
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 516
+    kind: free_text
+- name: intraop_measurements
+  path: intraop_measurements/*.parquet
+  files: 19
+  rows: 221458253
+  size_mb: 1278.3
+  grain: jeden pomiar
+  description: 'GLOWNY zbior srodoperacyjny (EPIC). Przefiltrowany do okna znieczulenia +/-15 min. Format
+    dlugi/EAV: parametr w FLO_MEAS_NAME, wartosc w MEAS_VALUE/meas_num.'
+  columns:
+  - name: LOG_ID
+    type: VARCHAR
+    null_pct: 0.0
+    distinct_approx: 62497
+  - name: MRN
+    type: VARCHAR
+    null_pct: 0.0
+    distinct_approx: 33015
+  - name: FLO_NAME
+    type: VARCHAR
+    null_pct: 0.0
+    distinct_approx: 78
+    kind: vocabulary
+    top_values:
+    - v: Devices Testing Template
+      n: 211557568
+    - v: 'Vital Signs '
+      n: 4145045
+    - v: Custom Formula Data
+      n: 2287040
+    - v: Anesthesia Agents
+      n: 568514
+    - v: Patient Position
+      n: 522385
+    - v: Other Assessments
+      n: 474207
+    - v: Complication/Disposition
+      n: 287824
+    - v: Intake/Output
+      n: 196079
+    - v: Verification
+      n: 174165
+    - v: Vital Signs
+      n: 142032
+    - v: Recovery Documentation
+      n: 141293
+    - v: OR Intake and Output
+      n: 118759
+    - v: Debriefing
+      n: 103343
+    - v: Invasive
+      n: 93366
+    - v: Anesthesia Monitoring
+      n: 87258
+  - name: FLO_MEAS_NAME
+    type: VARCHAR
+    null_pct: 0.0
+    distinct_approx: 120
+    kind: free_text
+    vocabulary_complete: true
+    vocabulary:
+    - v: UC ANE R PULSE OXIMETRY
+      n: 10177578
+      ops: 56511
+      units: '%'
+      median: 100.0
+      meaning: saturacja SpO2 (%)
+    - v: UC ANE R VENT ETCO2
+      n: 10168595
+      ops: 56062
+      units: mmHg
+      median: 36.0
+      meaning: koncowo-wydechowy CO2 (mmHg)
+    - v: UC ANE HEART RATE
+      n: 10159159
+      ops: 56523
+      median: 77.0
+      meaning: tetno z monitora anestezjologicznego (/min)
+    - v: UC ANE R FIO2
+      n: 10153928
+      ops: 55785
+      units: '%'
+      median: 51.0
+      meaning: wdechowy tlen FiO2 (%)
+    - v: UCI ANE R ETO2
+      n: 10153858
+      ops: 55795
+      units: Et%
+      median: 47.0
+      meaning: koncowo-wydechowy tlen (%)
+    - v: UCI ANE R ETCO2RR
+      n: 10034178
+      ops: 54789
+      units: ml/min
+      median: 13.0
+      meaning: czestosc oddechow liczona z krzywej kapnograficznej (/min)
+      warning: kolumna UNITS mowi "ml/min", ale mediana 13 i p95 19 to czestosc oddechow, nie przeplyw.
+    - v: UC ANE R VENT PEEP
+      n: 9769135
+      ops: 55349
+      units: cmH20
+      median: 5.0
+      meaning: PEEP (cmH2O)
+    - v: UCI ANE R PULMONARY ARTERY WEDGE PRESSURE
+      n: 9758958
+      ops: 54845
+      median: 10.0
+      meaning: NAZWA NIEWIARYGODNA - nie uzywac jako cisnienia zaklinowania
+      warning: Obecne w 54845 operacjach (95% kohorty), a cewnik Swana-Ganza zaklada sie w ulamku zabiegow.
+        Mediana 10, p95 16, kanal sasiaduje z PEEP (5) i PIP (18) - to uklada sie w SREDNIE CISNIENIE
+        W DROGACH ODDECHOWYCH. Hipoteza niepotwierdzona zrodlowo; zweryfikowac przed uzyciem.
+    - v: UC ANE R VENT PIP OBSERVED
+      n: 9756929
+      ops: 54843
+      units: cmH2O
+      median: 18.0
+      meaning: szczytowe cisnienie wdechowe (cmH2O)
+    - v: UC ANE R 02 FLOWRATE
+      n: 9699121
+      ops: 56161
+      units: l/min
+      median: 0.88
+      meaning: przeplyw tlenu w swiezych gazach (l/min)
+    - v: UCI ANE GAS ANALYZER N2O ETN20
+      n: 9639838
+      ops: 53934
+      units: Et%
+      median: 0.0
+      meaning: koncowo-wydechowy podtlenek azotu (%)
+    - v: UCI ANE R FIN20
+      n: 9638140
+      ops: 53941
+      units: '%'
+      median: 0.0
+      meaning: wdechowy podtlenek azotu (%)
+    - v: UC ANE R RESPIRATIONS
+      n: 9231260
+      ops: 50910
+      median: 13.0
+      meaning: czestosc oddechow z monitora anestezjologicznego (/min)
+    - v: UCI ANE R EXPIRED MINUTE VOLUME (MV)
+      n: 9224473
+      ops: 50484
+      units: l/min
+      median: 6.3
+      meaning: wentylacja minutowa (l/min)
+    - v: UC ANE R VENT TIDAL VOLUME OBSERVED
+      n: 9191298
+      ops: 50406
+      median: 489.0
+      meaning: zmierzona objetosc oddechowa (ml)
+    - v: UCI ANE R SEVOFLURANE INSPIRED
+      n: 9151592
+      ops: 56011
+      units: '%'
+      median: 1.7
+      meaning: sewofluran WDECHOWY (%)
+    - v: UC ANE R AGENTS SEVOFLURANE
+      n: 9149715
+      ops: 56025
+      units: '%'
+      median: 1.4
+      meaning: sewofluran KONCOWO-WYDECHOWY (%) - glebokosc znieczulenia
+    - v: UCI ANE R SET TV
+      n: 8324843
+      ops: 54887
+      units: mL
+      median: 500.0
+      meaning: NASTAWIONA objetosc oddechowa (ml) - nastawa
+      nie pomiar: None
+    - v: UCI ANE R FICO2
+      n: 7782048
+      ops: 55660
+      units: mmHg
+      median: 0.8
+      meaning: wdechowy CO2 (mmHg) - podwyzszony sugeruje zwrotne oddychanie
+    - v: UC ANE R AGENTS AIR
+      n: 7320844
+      ops: 55686
+      units: L/min
+      median: 1.3
+      meaning: przeplyw powietrza w swiezych gazach (l/min)
+    - v: UC ANE R TEMPERATURE
+      n: 7207040
+      ops: 51046
+      median: 97.0
+      meaning: temperatura pacjenta
+      warning: JEDNOSTKA TO FAHRENHEIT (mediana 97.0 = 36.1 C). Kolumna UNITS jest pusta.
+    - v: UC ANE R SET RESP RATE
+      n: 4220913
+      ops: 49580
+      median: 12.0
+      meaning: NASTAWIONA czestosc oddechow - nastawa
+      nie pomiar: None
+    - v: UC ANE R ARTERIAL LINE - ART
+      n: 3136553
+      ops: 12490
+      meaning: cisnienie z linii tetniczej, zapis skurczowe/rozkurczowe
+      warning: TEKST "107/58", nie liczba - meas_num jest NULL. Najczestsza wartosc "0/0" = artefakt braku
+        sygnalu.
+    - v: UC ANE R ARTERIAL LINE MAP - ART
+      n: 3094739
+      ops: 12018
+      median: 79.0
+      meaning: srednie cisnienie tetnicze z linii tetniczej (mmHg) - numeryczne
+    - v: ANESTHESIA BLOOD PRESSURE
+      n: 2167041
+      ops: 55850
+      meaning: cisnienie nieinwazyjne z monitora anestezjologicznego
+      warning: TEKST "97/55", nie liczba - meas_num jest NULL.
+    - v: UC ANE R BLOOD PRESSURE - MAP
+      n: 2164689
+      ops: 55829
+      median: 81.0
+      meaning: srednie cisnienie nieinwazyjne (mmHg) - numeryczne
+    - v: PULSE
+      n: 640126
+      ops: 55858
+      median: 83.0
+      meaning: tetno z przeplywu pielegniarskiego (/min)
+    - v: PULSE OXIMETRY
+      n: 633204
+      ops: 55774
+      units: '%'
+      median: 100.0
+      meaning: SpO2 z przeplywu pielegniarskiego (%)
+    - v: RESPIRATIONS
+      n: 615193
+      ops: 55349
+      median: 17.0
+      meaning: czestosc oddechow z przeplywu pielegniarskiego (/min)
+    - v: BLOOD PRESSURE
+      n: 571240
+      ops: 54647
+      meaning: cisnienie nieinwazyjne (przeplyw pielegniarski)
+      warning: TEKST "114/56", nie liczba.
+    - v: UC MIN SYSTOLIC BP
+      n: 570826
+      ops: 54634
+      median: 104.0
+      meaning: minimalne skurczowe w oknie (wyliczane)
+    - v: UC MAX SYSTOLIC BP
+      n: 570737
+      ops: 54619
+      median: 157.0
+      meaning: maksymalne skurczowe w oknie (wyliczane
+      Custom Formula Data): None
+    - v: UC MIN DIASTOLIC BP
+      n: 569966
+      ops: 54637
+      median: 56.0
+      meaning: minimalne rozkurczowe w oknie (wyliczane)
+    - v: UC MAX DIASTOLIC BP
+      n: 569934
+      ops: 54607
+      median: 88.0
+      meaning: maksymalne rozkurczowe w oknie (wyliczane)
+    - v: MODEL R MAP CUFF
+      n: 529291
+      ops: 52243
+      median: 91.0
+      meaning: srednie cisnienie z mankietu (mmHg)
+    - v: IP R OXYGEN DEVICE
+      n: 354159
+      ops: 51548
+      meaning: rodzaj tlenoterapii (tekst - Simple mask
+      ETT: None
+      NC: None
+      None Room air): None
+    - v: UC ANE R AGENTS ISOFLURANE
+      n: 348364
+      ops: 53190
+      units: '%'
+      median: 0.0
+      meaning: izofluran koncowo-wydechowy (%)
+    - v: UCI ANE R ISOFLURANE INSPIRED
+      n: 348194
+      ops: 53215
+      units: '%'
+      median: 0.0
+      meaning: izofluran wdechowy (%)
+    - v: IP R CARDIAC RHYTHM (SPECIFICS)
+      n: 326002
+      ops: 48715
+      meaning: rytm serca opisowo (tekst)
+    - v: UC R PAIN INTENSITY/SCORE
+      n: 286331
+      ops: 45143
+      median: 0.0
+      meaning: natezenie bolu w skali 0-10
+    - v: UCI ANE R AGENTS DESFLURANE INSPIRED
+      n: 284270
+      ops: 53511
+      units: '%'
+      median: 0.0
+      meaning: desfluran wdechowy (%)
+    - v: UC ANE R AGENTS DESFLURANE
+      n: 284113
+      ops: 53534
+      units: '%'
+      median: 0.0
+      meaning: desfluran koncowo-wydechowy (%)
+    - v: UC ANE R AGENTS NITRIC OXIDE
+      n: 276120
+      ops: 53115
+      units: L/min
+      median: 1.0
+      meaning: NAZWA NIEWIARYGODNA - kanal przeplywu gazu
+      warning: Tlenek azotu (NO) dawkuje sie w ppm i stosuje rzadko, a tu jest w 53115 operacjach z mediana
+        1.0 L/min. Rownoczesnie oba kanaly podtlenku azotu (FIN20, ETN20) maja mediane 0. Kanal wewnetrznie
+        sprzeczny - traktowac jako niewiarygodny.
+    - v: MODEL R BP LOCATION
+      n: 249347
+      ops: 43560
+    - v: R AN EKG
+      n: 202400
+      ops: 51626
+    - v: TEMPERATURE
+      n: 183222
+      ops: 51891
+      median: 97.5
+    - v: IP R MAINTENANCE FLUID VOLUME
+      n: 177756
+      ops: 51320
+      median: 300.0
+    - v: UC IP R TEMP SOURCE
+      n: 155262
+      ops: 49246
+    - v: UC OR COMPLICATIONS
+      n: 144017
+      ops: 49500
+    - v: UC OR R DISPOSITION
+      n: 143807
+      ops: 49278
+    - v: UC OR R NEURO SURGERY CASE
+      n: 103343
+      ops: 36742
+    - v: UC ANE R BIS
+      n: 97068
+      ops: 813
+      median: 46.0
+    - v: UC ANE R TOF
+      n: 92672
+      ops: 25034
+      median: 3.0
+    - v: UC ANE POSITIONING PADDING
+      n: 89539
+      ops: 49939
+    - v: UC ANE POSITIONING POSITION CHECKS
+      n: 89418
+      ops: 49001
+    - v: UC ANE POSITIONING OF PATIENT
+      n: 88633
+      ops: 50948
+    - v: UC OR R DIRECT ADMIT TO OR
+      n: 84453
+      ops: 29803
+    - v: UC OR R DIRECT TRAUMA ADMIT TO OR
+      n: 83885
+      ops: 29661
+    - v: UC ANE POSIITONING ARMS
+      n: 78290
+      ops: 47881
+    - v: UC ANE R URINE OUTPUT
+      n: 77253
+      ops: 26694
+      units: ml
+      median: 100.0
+    - v: UC ANE POSITIONING HEAD AND NECK
+      n: 75517
+      ops: 47095
+    - v: UC ANE VENT MODE
+      n: 75258
+      ops: 16107
+    - v: PATIENT OBSERVATIONS
+      n: 73039
+      ops: 16747
+      median: 364.0
+    - v: UC ANE POSITIONING EYES
+      n: 72400
+      ops: 44820
+    - v: MODEL R MAP A-LINE 2
+      n: 61286
+      ops: 5141
+      units: mmHg
+      median: 85.0
+    - v: MODEL R ARTERIAL LINE BLOOD PRESSURE 2
+      n: 61158
+      ops: 5154
+    - v: UC ANE R CARDIAC INDEX
+      n: 59099
+      ops: 339
+      units: l/min/m2
+      median: 2.3
+    - v: R AN BREATH SOUNDS LEFT
+      n: 57508
+      ops: 42587
+    - v: R AN BREATH SOUNDS RIGHT
+      n: 57457
+      ops: 42581
+    - v: UCI ANE ETCO2 PERCENT
+      n: 56085
+      ops: 52759
+      units: Et%
+      median: 0.0
+    - v: UC ANE R ATTESTATION COMMENT
+      n: 49726
+      ops: 27929
+      median: 25.0
+    - v: R AN HEART SOUNDS
+      n: 49065
+      ops: 35625
+    - v: UC ANE R TEMP SOURCE
+      n: 47568
+      ops: 32009
+    - v: IP R ESTIMATED BLOOD LOSS
+      n: 40159
+      ops: 34929
+      units: mL
+      median: 40.0
+    - v: UC ANE R EXTUBATION ASSESSE
+      n: 38290
+      ops: 37975
+    - v: UC ANE EXTUBATION EVENT
+      n: 38060
+      ops: 37760
+    - v: UC AN EASE OF VENT ASSESSMENT
+      n: 23815
+      ops: 22598
+    - v: IP R URINARY DRAIN OUTPUT
+      n: 23584
+      ops: 5556
+      units: ml
+      median: 100.0
+    - v: UC ANE R TABLE POSITION
+      n: 22719
+      ops: 14281
+    - v: UC IP R AIRWAY BITE BLOCK
+      n: 22098
+      ops: 3292
+    - v: R HEART RATE SOURCE
+      n: 6455
+      ops: 1809
+    - v: TEMP SOURCE
+      n: 6018
+      ops: 1707
+      median: 5.0
+    - v: AN R POSITIONING COMMENT
+      n: 5350
+      ops: 3247
+    - v: URINE OUTPUT
+      n: 3673
+      ops: 1131
+      units: mL
+      median: 275.0
+    - v: WEIGHT/SCALE
+      n: 3493
+      ops: 1005
+      median: 2758.4
+    - v: UC OR R VERIFY ROOM LOCATION
+      n: 3165
+      ops: 766
+    - v: UC ANE R DIAGNOSED WITH OSA
+      n: 2735
+      ops: 1026
+    - v: UC ANE R PATIENT USES CPAP
+      n: 2664
+      ops: 1016
+    - v: UC OR R VERIFY ROOM UCI
+      n: 2662
+      ops: 643
+    - v: UC IP R POCT GLUCOSE TEST RESULT
+      n: 2595
+      ops: 668
+      median: 145.0
+    - v: UC ANE R OSA HYPERTENSION
+      n: 2531
+      ops: 969
+      median: 0.0
+    - v: HEIGHT
+      n: 1483
+      ops: 451
+      median: 67.0
+    - v: R BMI
+      n: 1366
+      ops: 425
+      median: 26.6
+    - v: UC BMI STATED
+      n: 1362
+      ops: 423
+      units: kg/m2
+      median: 26.59
+    - v: UC BSA
+      n: 1361
+      ops: 423
+      units: m2
+      median: 1.89
+    - v: R BSA
+      n: 1359
+      ops: 423
+      units: sq meters
+      median: 1.89
+    - v: UC BMI
+      n: 1358
+      ops: 421
+      units: kg/m2
+      median: 26.82
+    - v: UC ANE R OTHER OUTPUT
+      n: 1358
+      ops: 1075
+      units: mL
+      median: 100.0
+    - v: UC ANE R CARDIAC OUTPUT
+      n: 1142
+      ops: 6
+      units: l/min
+      median: 6.0
+    - v: UC ANE R SV
+      n: 1131
+      ops: 4
+      units: ml
+      median: 77.0
+    - v: UC ANE R SVRI
+      n: 1130
+      ops: 3
+      units: (dyne*sec)/cm5
+      median: 1767.0
+    - v: UC ANE R SVR
+      n: 1130
+      ops: 3
+      units: (dyne*sec)/cm5
+      median: 1022.0
+    - v: UC ANE R SI
+      n: 1130
+      ops: 3
+      median: 45.0
+    - v: AN R POSITIONING CHECKLIST
+      n: 525
+      ops: 427
+    - v: R AN BAIR HUGGER
+      n: 410
+      ops: 357
+    - v: UC AN R PRBC CALCULATED VOLUME
+      n: 277
+      ops: 185
+      units: mL
+      median: 300.0
+    - v: UC AN R PRBC
+      n: 271
+      ops: 175
+      units: Units
+      median: 1.0
+    - v: R AN EKG AND ST SEGMENTS
+      n: 132
+      ops: 127
+    - v: R AN BLOOD PRESSURE SITE
+      n: 131
+      ops: 126
+    - v: R AN CHECKLIST
+      n: 129
+      ops: 124
+    - v: REMOVAL DATE
+      n: 119
+      ops: 78
+    - v: REMOVAL TIME
+      n: 117
+      ops: 76
+    - v: PLACEMENT TIME
+      n: 110
+      ops: 76
+    - v: PLACEMENT DATE
+      n: 108
+      ops: 75
+    - v: UC ANE R HYPOTHERMIA BLANKET X1
+      n: 99
+      ops: 97
+    - v: UC ANE R FLUID WARMER
+      n: 76
+      ops: 74
+    - v: UC ANE R LARYNGOSCOPY VIEW GRADE
+      n: 59
+      ops: 57
+      median: 1.0
+    - v: UC IP R AIRWAY SIZE
+      n: 58
+      ops: 56
+      median: 7.0
+    - v: UC ANE LARYNGOSCOPY TECHNIQUE
+      n: 58
+      ops: 56
+    - v: UC IP R AIRWAY TYPE
+      n: 57
+      ops: 55
+    - v: MODEL R IV CATHETER SIZE
+      n: 39
+      ops: 29
+    - v: MODEL R PIV LOCATION
+      n: 18
+      ops: 15
+    - v: IP R ADDITIONAL INTAKE
+      n: 17
+      ops: 4
+    - v: UC ANE R FLO TRAC
+      n: 1
+      ops: 1
+  - name: FLO_DISPLAY_NAME
+    type: VARCHAR
+    null_pct: 0.0
+    distinct_approx: 111
+    kind: vocabulary
+    vocabulary_complete: true
+    vocabulary:
+    - v: SpO2
+      n: 10810782
+      ops: 57325
+      units: '%'
+      median: 100.0
+    - v: ETCO2 (mmHg)
+      n: 10168595
+      ops: 56062
+      units: mmHg
+      median: 36.0
+    - v: Heart Rate
+      n: 10159159
+      ops: 56523
+      median: 77.0
+    - v: FiO2 (%)
+      n: 10153928
+      ops: 55785
+      units: '%'
+      median: 51.0
+    - v: ETO2
+      n: 10153858
+      ops: 55795
+      units: Et%
+      median: 47.0
+    - v: ETCO2RR
+      n: 10034178
+      ops: 54789
+      units: ml/min
+      median: 13.0
+    - v: Resp
+      n: 9846453
+      ops: 57043
+      median: 13.0
+    - v: Set PEEP
+      n: 9769135
+      ops: 55349
+      units: cmH20
+      median: 5.0
+    - v: PAWP
+      n: 9758958
+      ops: 54845
+      median: 10.0
+    - v: PIP Observed
+      n: 9756929
+      ops: 54843
+      units: cmH2O
+      median: 18.0
+    - v: O2 Flow Rate (L/min)
+      n: 9699121
+      ops: 56161
+      units: l/min
+      median: 0.88
+    - v: ETN2O
+      n: 9639838
+      ops: 53934
+      units: Et%
+      median: 0.0
+    - v: FIN20 (%)
+      n: 9638140
+      ops: 53941
+      units: '%'
+      median: 0.0
+    - v: Expired Min Volume (MV)
+      n: 9224473
+      ops: 50484
+      units: l/min
+      median: 6.3
+    - v: Exhaled TV (ml)
+      n: 9191298
+      ops: 50406
+      median: 489.0
+    - v: SEV In
+      n: 9151592
+      ops: 56011
+      units: '%'
+      median: 1.7
+    - v: SEV ET
+      n: 9149715
+      ops: 56025
+      units: '%'
+      median: 1.4
+    - v: SET TV
+      n: 8324843
+      ops: 54887
+      units: mL
+      median: 500.0
+    - v: FICO2
+      n: 7782048
+      ops: 55660
+      units: mmHg
+      median: 0.8
+    - v: Temp
+      n: 7390262
+      ops: 56012
+      median: 97.0
+    - v: Air
+      n: 7320844
+      ops: 55686
+      units: L/min
+      median: 1.3
+    - v: Set Resp Rate
+      n: 4220913
+      ops: 49580
+      median: 12.0
+    - v: BP-ART A-line
+      n: 3136553
+      ops: 12490
+    - v: MAP-ART A-line
+      n: 3094739
+      ops: 12018
+      median: 79.0
+    - v: NIBP
+      n: 2167041
+      ops: 55850
+    - v: NIBP - MAP
+      n: 2164689
+      ops: 55829
+      median: 81.0
+    - v: Pulse
+      n: 640126
+      ops: 55858
+      median: 83.0
+    - v: BP
+      n: 571240
+      ops: 54647
+    - v: Min Diastolic
+      n: 569966
+      ops: 54637
+      median: 56.0
+    - v: Max Diastolic
+      n: 569934
+      ops: 54607
+      median: 88.0
+    - v: 'Min Systolic '
+      n: 555184
+      ops: 50259
+      median: 104.0
+    - v: 'Max Systolic '
+      n: 555184
+      ops: 50259
+      median: 156.0
+    - v: MAP (mmHg)
+      n: 529291
+      ops: 52243
+      median: 91.0
+    - v: O2 Device
+      n: 354159
+      ops: 51548
+    - v: ISO ET
+      n: 348364
+      ops: 53190
+      units: '%'
+      median: 0.0
+    - v: ISO In
+      n: 348194
+      ops: 53215
+      units: '%'
+      median: 0.0
+    - v: Cardiac Rhythm
+      n: 326002
+      ops: 48715
+    - v: Pain Score
+      n: 286331
+      ops: 45143
+      median: 0.0
+    - v: DES In
+      n: 284270
+      ops: 53511
+      units: '%'
+      median: 0.0
+    - v: DES ET
+      n: 284113
+      ops: 53534
+      units: '%'
+      median: 0.0
+    - v: Nitrous Oxide
+      n: 276120
+      ops: 53115
+      units: L/min
+      median: 1.0
+    - v: BP Location
+      n: 249347
+      ops: 43560
+    - v: EKG
+      n: 202532
+      ops: 51637
+    - v: Volume
+      n: 177756
+      ops: 51320
+      median: 300.0
+    - v: Temp source
+      n: 155262
+      ops: 49246
+    - v: OR COMPLICATIONS
+      n: 144017
+      ops: 49500
+    - v: Disposition
+      n: 143807
+      ops: 49278
+    - v: Is this a Neuro Surgery case?
+      n: 103343
+      ops: 36742
+    - v: Urine Output
+      n: 100837
+      ops: 27965
+      units: ml
+      median: 100.0
+    - v: BIS
+      n: 97068
+      ops: 813
+      median: 46.0
+    - v: TOF (x / 4)
+      n: 92672
+      ops: 25034
+      median: 3.0
+    - v: Padding
+      n: 89539
+      ops: 49939
+    - v: Position Checks
+      n: 89418
+      ops: 49001
+    - v: Patient Position
+      n: 88633
+      ops: 50948
+    - v: Direct Admit to OR
+      n: 84453
+      ops: 29803
+    - v: Direct Trauma Admit to OR
+      n: 83885
+      ops: 29661
+    - v: Arms
+      n: 78290
+      ops: 47881
+    - v: Head/Neck
+      n: 75517
+      ops: 47095
+    - v: Vent Mode
+      n: 75258
+      ops: 16107
+    - v: Observations
+      n: 73039
+      ops: 16747
+      median: 364.0
+    - v: Eyes
+      n: 72400
+      ops: 44820
+    - v: Arterial Line MAP (ART)
+      n: 61286
+      ops: 5141
+      units: mmHg
+      median: 85.0
+    - v: Arterial Line BP (ART)
+      n: 61158
+      ops: 5154
+    - v: CI (l/min/m2)
+      n: 59099
+      ops: 339
+      units: l/min/m2
+      median: 2.3
+    - v: Breath Sounds Left
+      n: 57508
+      ops: 42587
+    - v: Breath Sounds Right
+      n: 57457
+      ops: 42581
+    - v: ETCO2
+      n: 56085
+      ops: 52759
+      units: Et%
+      median: 0.0
+    - v: Attestation comments
+      n: 49726
+      ops: 27929
+      median: 25.0
+    - v: Heart Sounds
+      n: 49065
+      ops: 35625
+    - v: Temp Source
+      n: 47568
+      ops: 32009
+    - v: QBL
+      n: 40159
+      ops: 34929
+      units: mL
+      median: 40.0
+    - v: Extubation Assessment
+      n: 38290
+      ops: 37975
+    - v: Extubation Event
+      n: 38060
+      ops: 37760
+    - v: Ease of Ventilation
+      n: 23815
+      ops: 22598
+    - v: Table Position
+      n: 22719
+      ops: 14281
+    - v: Bite Block Secure
+      n: 22098
+      ops: 3292
+    - v: Min Systolic
+      n: 15642
+      ops: 4375
+      median: 98.0
+    - v: Max Systolic
+      n: 15553
+      ops: 4360
+      median: 163.0
+    - v: Heart Rate Source
+      n: 6455
+      ops: 1809
+    - v: Temp src
+      n: 6018
+      ops: 1707
+      median: 5.0
+    - v: Comment
+      n: 5350
+      ops: 3247
+    - v: Urine
+      n: 3673
+      ops: 1131
+      units: mL
+      median: 275.0
+    - v: Weight
+      n: 3493
+      ops: 1005
+      median: 2758.4
+    - v: 'GI Only: Location of procedure'
+      n: 3165
+      ops: 766
+    - v: Has a physician diagnosed you with sleep apnea?
+      n: 2735
+      ops: 1026
+    - v: BMI kg/m2
+      n: 2720
+      ops: 426
+      units: kg/m2
+      median: 26.7
+    - v: Do you use a CPAP at home?
+      n: 2664
+      ops: 1016
+    - v: Room procedure performed in
+      n: 2662
+      ops: 643
+    - v: POC Glucose (mg/dL)
+      n: 2595
+      ops: 668
+      median: 145.0
+    - v: Have you ever been treated for high blood pressure?
+      n: 2531
+      ops: 969
+      median: 0.0
+    - v: Height
+      n: 1483
+      ops: 451
+      median: 67.0
+    - v: BMI (Calculated)
+      n: 1366
+      ops: 425
+      median: 26.6
+    - v: BSA m2
+      n: 1361
+      ops: 423
+      units: m2
+      median: 1.89
+    - v: BSA (Calculated - sq m)
+      n: 1359
+      ops: 423
+      units: sq meters
+      median: 1.89
+    - v: Other Output (Comment)
+      n: 1358
+      ops: 1075
+      units: mL
+      median: 100.0
+    - v: CO (l/min) - thermodilution
+      n: 1142
+      ops: 6
+      units: l/min
+      median: 6.0
+    - v: SV (ml)
+      n: 1131
+      ops: 4
+      units: ml
+      median: 77.0
+    - v: SVR (dyne*sec)/cm5
+      n: 1130
+      ops: 3
+      units: (dyne*sec)/cm5
+      median: 1022.0
+    - v: SVRI (dyne*sec)/cm5
+      n: 1130
+      ops: 3
+      units: (dyne*sec)/cm5
+      median: 1767.0
+    - v: SI
+      n: 1130
+      ops: 3
+      median: 45.0
+    - v: Checklist
+      n: 525
+      ops: 427
+    - v: Warming Device
+      n: 410
+      ops: 357
+    - v: PRBC Volume
+      n: 277
+      ops: 185
+      units: mL
+      median: 300.0
+    - v: PRBC
+      n: 271
+      ops: 175
+      units: Units
+      median: 1.0
+    - v: NIBP Site
+      n: 131
+      ops: 126
+    - v: Additional Equipment
+      n: 129
+      ops: 124
+    - v: Removal Date
+      n: 119
+      ops: 78
+    - v: Removal Time
+      n: 117
+      ops: 76
+    - v: Placement Time
+      n: 110
+      ops: 76
+    - v: Placement Date
+      n: 108
+      ops: 75
+    - v: Active warming device
+      n: 99
+      ops: 97
+    - v: Fluid Warmer
+      n: 76
+      ops: 74
+    - v: Laryngoscopy View Grade
+      n: 59
+      ops: 57
+      median: 1.0
+    - v: Laryngoscopy Technique
+      n: 58
+      ops: 56
+    - v: Size (mm)
+      n: 58
+      ops: 56
+      median: 7.0
+    - v: Airway Device
+      n: 57
+      ops: 55
+    - v: Size
+      n: 39
+      ops: 29
+    - v: PIV Location
+      n: 18
+      ops: 15
+    - v: Additional Intake
+      n: 17
+      ops: 4
+    - v: Flo trac monitor
+      n: 1
+      ops: 1
+  - name: RECORD_TYPE
+    type: VARCHAR
+    null_pct: 0.0
+    distinct_approx: 4
+    kind: vocabulary
+    values:
+    - v: INTRA-OP
+      n: 210862082
+    - v: POST-OP
+      n: 7419361
+    - v: ''
+      n: 2737045
+    - v: PRE-OP
+      n: 439765
+  - name: recorded_time
+    type: TIMESTAMP
+    null_pct: 0.0
+    distinct_approx: 2254030
+    min: 2017-11
+    max: 2023-08
+  - name: MEAS_VALUE
+    type: VARCHAR
+    null_pct: 0.0
+    distinct_approx: 117638
+  - name: meas_num
+    type: DOUBLE
+    null_pct: 4.07
+    distinct_approx: 7474
+    min: '-19.0'
+    max: '189449.0'
+  - name: UNITS
+    type: VARCHAR
+    null_pct: 0.0
+    distinct_approx: 36
+    kind: free_text
+  - name: MEAS_COMMENT
+    type: VARCHAR
+    null_pct: 0.0
+    distinct_approx: 23095
+- name: intraop_flowsheets
+  path: intraop_flowsheets/*.parquet
+  files: 19
+  rows: 219157099
+  size_mb: 1311.2
+  grain: jeden pomiar
+  description: Drugi, "wyczyszczony" eksport flowsheet (EPIC), przefiltrowany do okna znieczulenia +/-15
+    min. Ubozszy w kolumny niz intraop_measurements; zawiera duplikaty miedzy LOG_ID.
+  columns:
+  - name: LOG_ID
+    type: VARCHAR
+    null_pct: 0.0
+    distinct_approx: 60317
+  - name: MRN
+    type: VARCHAR
+    null_pct: 0.0
+    distinct_approx: 33015
+  - name: FLO_NAME
+    type: VARCHAR
+    null_pct: 0.0
+    distinct_approx: 78
+    kind: vocabulary
+    top_values:
+    - v: Devices Testing Template
+      n: 209391238
+    - v: 'Vital Signs '
+      n: 4141684
+    - v: Custom Formula Data
+      n: 2251483
+    - v: Anesthesia Agents
+      n: 562312
+    - v: Patient Position
+      n: 520019
+    - v: Other Assessments
+      n: 470589
+    - v: Complication/Disposition
+      n: 283474
+    - v: Intake/Output
+      n: 193585
+    - v: Verification
+      n: 172144
+    - v: Recovery Documentation
+      n: 139258
+    - v: OR Intake and Output
+      n: 117399
+    - v: Debriefing
+      n: 101191
+    - v: Invasive
+      n: 91111
+    - v: Anesthesia Monitoring
+      n: 86605
+    - v: Extubation Assessment
+      n: 84927
+  - name: FLO_DISPLAY_NAME
+    type: VARCHAR
+    null_pct: 0.0
+    distinct_approx: 111
+    kind: vocabulary
+    vocabulary_complete: true
+    vocabulary:
+    - v: SpO2
+      n: 10695183
+      ops: 54719
+      units: '%'
+      median: 100.0
+    - v: ETCO2 (mmHg)
+      n: 10065798
+      ops: 53778
+      units: mmHg
+      median: 36.0
+    - v: Heart Rate
+      n: 10055417
+      ops: 54145
+      median: 77.0
+    - v: FiO2 (%)
+      n: 10050848
+      ops: 53506
+      units: '%'
+      median: 51.0
+    - v: ETO2
+      n: 10049738
+      ops: 53513
+      units: Et%
+      median: 47.0
+    - v: ETCO2RR
+      n: 9937309
+      ops: 52667
+      units: ml/min
+      median: 13.0
+    - v: Resp
+      n: 9744222
+      ops: 54508
+      median: 13.0
+    - v: Set PEEP
+      n: 9666181
+      ops: 53082
+      units: cmH20
+      median: 5.0
+    - v: PIP Observed
+      n: 9654867
+      ops: 52594
+      units: cmH2O
+      median: 18.0
+    - v: PAWP
+      n: 9654687
+      ops: 52576
+      median: 10.0
+    - v: O2 Flow Rate (L/min)
+      n: 9603346
+      ops: 53961
+      units: l/min
+      median: 0.88
+    - v: ETN2O
+      n: 9542464
+      ops: 51804
+      units: Et%
+      median: 0.0
+    - v: FIN20 (%)
+      n: 9540673
+      ops: 51803
+      units: '%'
+      median: 0.0
+    - v: Expired Min Volume (MV)
+      n: 9131318
+      ops: 48465
+      units: l/min
+      median: 6.3
+    - v: Exhaled TV (ml)
+      n: 9100721
+      ops: 48407
+      median: 489.0
+    - v: SEV In
+      n: 9063755
+      ops: 53930
+      units: '%'
+      median: 1.7
+    - v: SEV ET
+      n: 9063687
+      ops: 53935
+      units: '%'
+      median: 1.4
+    - v: SET TV
+      n: 8238296
+      ops: 52656
+      units: mL
+      median: 500.0
+    - v: FICO2
+      n: 7711241
+      ops: 53405
+      units: mmHg
+      median: 0.8
+    - v: Temp
+      n: 7321150
+      ops: 53815
+      median: 97.0
+    - v: Air
+      n: 7254282
+      ops: 53718
+      units: L/min
+      median: 1.3
+    - v: Set Resp Rate
+      n: 4161332
+      ops: 47505
+      median: 12.0
+    - v: BP-ART A-line
+      n: 3105512
+      ops: 11991
+    - v: MAP-ART A-line
+      n: 3064003
+      ops: 11533
+      median: 79.0
+    - v: NIBP
+      n: 2145133
+      ops: 53600
+    - v: NIBP - MAP
+      n: 2143019
+      ops: 53578
+      median: 81.0
+    - v: Pulse
+      n: 629474
+      ops: 53667
+      median: 83.0
+    - v: BP
+      n: 562384
+      ops: 52546
+    - v: Max Diastolic
+      n: 561109
+      ops: 52530
+      median: 88.0
+    - v: Min Diastolic
+      n: 561048
+      ops: 52510
+      median: 56.0
+    - v: 'Min Systolic '
+      n: 554715
+      ops: 50227
+      median: 104.0
+    - v: 'Max Systolic '
+      n: 554715
+      ops: 50227
+      median: 156.0
+    - v: MAP (mmHg)
+      n: 521455
+      ops: 50332
+      median: 91.0
+    - v: O2 Device
+      n: 349593
+      ops: 50043
+    - v: ISO ET
+      n: 336415
+      ops: 52390
+      units: '%'
+      median: 0.0
+    - v: ISO In
+      n: 336209
+      ops: 52385
+      units: '%'
+      median: 0.0
+    - v: Cardiac Rhythm
+      n: 322243
+      ops: 47418
+    - v: Pain Score
+      n: 282406
+      ops: 43821
+      median: 0.0
+    - v: Nitrous Oxide
+      n: 272154
+      ops: 52354
+      units: L/min
+      median: 1.0
+    - v: DES In
+      n: 272048
+      ops: 52575
+      units: '%'
+      median: 0.0
+    - v: DES ET
+      n: 271794
+      ops: 52606
+      units: '%'
+      median: 0.0
+    - v: BP Location
+      n: 246685
+      ops: 42546
+    - v: EKG
+      n: 201625
+      ops: 50948
+    - v: Volume
+      n: 175886
+      ops: 50342
+      median: 300.0
+    - v: Temp source
+      n: 152993
+      ops: 48084
+    - v: OR COMPLICATIONS
+      n: 141797
+      ops: 48311
+    - v: Disposition
+      n: 141677
+      ops: 48092
+    - v: Is this a Neuro Surgery case?
+      n: 101191
+      ops: 35598
+    - v: Urine Output
+      n: 99518
+      ops: 27326
+      units: ml
+      median: 100.0
+    - v: BIS
+      n: 97015
+      ops: 795
+      median: 46.0
+    - v: TOF (x / 4)
+      n: 92134
+      ops: 24714
+      median: 3.0
+    - v: Position Checks
+      n: 89358
+      ops: 48970
+    - v: Padding
+      n: 89002
+      ops: 49501
+    - v: Patient Position
+      n: 88121
+      ops: 50506
+    - v: Direct Admit to OR
+      n: 83523
+      ops: 29275
+    - v: Direct Trauma Admit to OR
+      n: 82954
+      ops: 29123
+    - v: Arms
+      n: 78239
+      ops: 47850
+    - v: Head/Neck
+      n: 75472
+      ops: 47068
+    - v: Vent Mode
+      n: 74921
+      ops: 16000
+    - v: Observations
+      n: 72508
+      ops: 16532
+      median: 364.0
+    - v: Eyes
+      n: 71964
+      ops: 44436
+    - v: Arterial Line MAP (ART)
+      n: 60097
+      ops: 4889
+      units: mmHg
+      median: 85.0
+    - v: Arterial Line BP (ART)
+      n: 59980
+      ops: 4901
+    - v: CI (l/min/m2)
+      n: 58995
+      ops: 338
+      units: l/min/m2
+      median: 2.3
+    - v: Breath Sounds Left
+      n: 56916
+      ops: 42030
+    - v: Breath Sounds Right
+      n: 56886
+      ops: 42041
+    - v: ETCO2
+      n: 55439
+      ops: 52124
+      units: Et%
+      median: 0.0
+    - v: Attestation comments
+      n: 49420
+      ops: 27690
+      median: 25.0
+    - v: Heart Sounds
+      n: 48588
+      ops: 35175
+    - v: Temp Source
+      n: 47278
+      ops: 31802
+    - v: QBL
+      n: 39735
+      ops: 34551
+      units: mL
+      median: 40.0
+    - v: Extubation Assessment
+      n: 37966
+      ops: 37654
+    - v: Extubation Event
+      n: 37803
+      ops: 37504
+    - v: Ease of Ventilation
+      n: 23471
+      ops: 22260
+    - v: Table Position
+      n: 22442
+      ops: 14027
+    - v: Bite Block Secure
+      n: 21682
+      ops: 3143
+    - v: Min Systolic
+      n: 7295
+      ops: 2308
+      median: 102.0
+    - v: Max Systolic
+      n: 7235
+      ops: 2303
+      median: 158.0
+    - v: Heart Rate Source
+      n: 6141
+      ops: 1633
+    - v: Temp src
+      n: 5710
+      ops: 1534
+      median: 4.0
+    - v: Comment
+      n: 5092
+      ops: 3044
+    - v: Urine
+      n: 3589
+      ops: 1095
+      units: mL
+      median: 250.0
+    - v: Weight
+      n: 3446
+      ops: 978
+      median: 2754.87
+    - v: 'GI Only: Location of procedure'
+      n: 3055
+      ops: 716
+    - v: Has a physician diagnosed you with sleep apnea?
+      n: 2725
+      ops: 1021
+    - v: BMI kg/m2
+      n: 2686
+      ops: 419
+      units: kg/m2
+      median: 26.59
+    - v: Do you use a CPAP at home?
+      n: 2657
+      ops: 1011
+    - v: Room procedure performed in
+      n: 2612
+      ops: 619
+    - v: POC Glucose (mg/dL)
+      n: 2550
+      ops: 647
+      median: 144.0
+    - v: Have you ever been treated for high blood pressure?
+      n: 2521
+      ops: 962
+      median: 0.0
+    - v: Height
+      n: 1473
+      ops: 448
+      median: 67.0
+    - v: BMI (Calculated)
+      n: 1347
+      ops: 417
+      median: 26.6
+    - v: Other Output (Comment)
+      n: 1345
+      ops: 1064
+      units: mL
+      median: 100.0
+    - v: BSA m2
+      n: 1344
+      ops: 416
+      units: m2
+      median: 1.89
+    - v: BSA (Calculated - sq m)
+      n: 1343
+      ops: 417
+      units: sq meters
+      median: 1.89
+    - v: CO (l/min) - thermodilution
+      n: 1142
+      ops: 6
+      units: l/min
+      median: 6.0
+    - v: SV (ml)
+      n: 1131
+      ops: 4
+      units: ml
+      median: 77.0
+    - v: SI
+      n: 1130
+      ops: 3
+      median: 45.0
+    - v: SVR (dyne*sec)/cm5
+      n: 1130
+      ops: 3
+      units: (dyne*sec)/cm5
+      median: 1022.0
+    - v: SVRI (dyne*sec)/cm5
+      n: 1130
+      ops: 3
+      units: (dyne*sec)/cm5
+      median: 1767.0
+    - v: Checklist
+      n: 333
+      ops: 268
+    - v: Warming Device
+      n: 256
+      ops: 217
+    - v: PRBC Volume
+      n: 148
+      ops: 96
+      units: mL
+      median: 300.0
+    - v: NIBP Site
+      n: 129
+      ops: 124
+    - v: PRBC
+      n: 128
+      ops: 81
+      units: Units
+      median: 1.0
+    - v: Additional Equipment
+      n: 128
+      ops: 123
+    - v: Removal Date
+      n: 117
+      ops: 76
+    - v: Removal Time
+      n: 116
+      ops: 75
+    - v: Placement Time
+      n: 109
+      ops: 75
+    - v: Placement Date
+      n: 107
+      ops: 74
+    - v: Active warming device
+      n: 96
+      ops: 94
+    - v: Fluid Warmer
+      n: 75
+      ops: 73
+    - v: Laryngoscopy View Grade
+      n: 58
+      ops: 56
+      median: 1.0
+    - v: Airway Device
+      n: 57
+      ops: 55
+    - v: Laryngoscopy Technique
+      n: 57
+      ops: 55
+    - v: Size (mm)
+      n: 56
+      ops: 54
+      median: 7.0
+    - v: Size
+      n: 39
+      ops: 29
+    - v: PIV Location
+      n: 18
+      ops: 15
+    - v: Additional Intake
+      n: 17
+      ops: 4
+    - v: Flo trac monitor
+      n: 1
+      ops: 1
+  - name: RECORD_TYPE
+    type: VARCHAR
+    null_pct: 0.0
+    distinct_approx: 4
+    kind: vocabulary
+    values:
+    - v: INTRA-OP
+      n: 208722051
+    - v: POST-OP
+      n: 7304086
+    - v: ''
+      n: 2698911
+    - v: PRE-OP
+      n: 432051
+  - name: recorded_time
+    type: TIMESTAMP
+    null_pct: 0.0
+    distinct_approx: 2190289
+    min: 2017-11
+    max: 2023-08
+  - name: MEAS_VALUE
+    type: VARCHAR
+    null_pct: 0.0
+    distinct_approx: 117638
+  - name: meas_num
+    type: DOUBLE
+    null_pct: 4.07
+    distinct_approx: 7365
+    min: '-19.0'
+    max: '189449.0'
+  - name: UNITS
+    type: VARCHAR
+    null_pct: 0.0
+    distinct_approx: 17
+    kind: vocabulary
+    values:
+    - v: ''
+      n: 68070593
+    - v: '%'
+      n: 49630612
+    - v: Et%
+      n: 19647641
+    - v: l/min
+      n: 18735806
+    - v: mmHg
+      n: 17837136
+    - v: ml/min
+      n: 9937309
+    - v: cmH20
+      n: 9666181
+    - v: cmH2O
+      n: 9654867
+    - v: mL
+      n: 8283113
+    - v: L/min
+      n: 7526436
+    - v: ml
+      n: 100649
+    - v: l/min/m2
+      n: 58995
+    - v: kg/m2
+      n: 2686
+    - v: (dyne*sec)/cm5
+      n: 2260
+    - v: m2
+      n: 1344
+    - v: sq meters
+      n: 1343
+    - v: Units
+      n: 128
+- name: sis_information
+  path: sis/patient_information.parquet
+  files: 1
+  rows: 19114
+  size_mb: 1.0
+  grain: jedna operacja (PID)
+  description: 'SIS: dane operacji, jednostki metryczne.'
+  columns:
+  - name: PID
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 19114
+  - name: Age
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 103
+    kind: numeric
+    numeric_summary:
+      min: 0.0
+      median: 53.0
+      max: 117.0
+  - name: Ht
+    type: VARCHAR
+    null_pct: 0.65
+    distinct: 156
+    kind: numeric
+    numeric_summary:
+      min: 0.0
+      median: 167.0
+      max: 254.0
+  - name: Wt
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 211
+    kind: numeric
+    numeric_summary:
+      min: 0.0
+      median: 75.0
+      max: 839.0
+  - name: Gender
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 4
+    kind: vocabulary
+    values:
+    - v: F
+      n: 9709
+    - v: M
+      n: 9399
+    - v: ' Unknown'
+      n: 4
+    - v: '  Unknown'
+      n: 2
+  - name: OR_start
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 17765
+  - name: OR_end
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 18855
+  - name: Surgery_start
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 18700
+  - name: Surgery_end
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 18824
+  - name: Procedure
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 17121
+- name: sis_vitals
+  path: sis/patient_vitals.parquet
+  files: 1
+  rows: 3595591
+  size_mb: 12.0
+  grain: jedna minuta
+  description: 'SIS: parametry zyciowe co 1 min (format szeroki).'
+  columns:
+  - name: PID
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 19023
+  - name: Obs_time
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 830698
+  - name: HRe
+    type: VARCHAR
+    null_pct: 5.21
+    distinct: 276
+    kind: numeric
+    numeric_summary:
+      min: 0.0
+      median: 75.0
+      max: 300.0
+    meaning: tetno liczone z EKG (uderzenia/min)
+  - name: HRp
+    type: VARCHAR
+    null_pct: 4.1
+    distinct: 216
+    kind: numeric
+    numeric_summary:
+      min: 5.0
+      median: 75.0
+      max: 874.0
+    meaning: tetno liczone z pulsoksymetru (uderzenia/min) - niezalezne od HRe
+  - name: nSBP
+    type: VARCHAR
+    null_pct: 80.01
+    distinct: 423
+    kind: numeric
+    numeric_summary:
+      min: 9.0
+      median: 108.0
+      max: 1283.0
+    meaning: cisnienie skurczowe NIEinwazyjne, mankiet (mmHg)
+  - name: nMAP
+    type: VARCHAR
+    null_pct: 80.11
+    distinct: 179
+    kind: numeric
+    numeric_summary:
+      min: 9.0
+      median: 76.0
+      max: 217.0
+    meaning: cisnienie srednie NIEinwazyjne (mmHg)
+  - name: nDBP
+    type: VARCHAR
+    null_pct: 80.05
+    distinct: 309
+    kind: numeric
+    numeric_summary:
+      min: 2.0
+      median: 59.0
+      max: 192.0
+    meaning: cisnienie rozkurczowe NIEinwazyjne (mmHg)
+  - name: SP02
+    type: VARCHAR
+    null_pct: 3.92
+    distinct: 594
+    kind: numeric
+    numeric_summary:
+      min: 1.0
+      median: 100.0
+      max: 1003.0
+    meaning: saturacja krwi tlenem (%)
+- name: sis_observations
+  path: sis/patient_observations.parquet
+  files: 1
+  rows: 2700509
+  size_mb: 7.8
+  grain: jedna minuta
+  description: 'SIS: pomiary inwazyjne co 1 min (format szeroki).'
+  columns:
+  - name: PID
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 17976
+  - name: Obs_time
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 790358
+  - name: SVV
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 48
+    kind: numeric
+    numeric_summary:
+      min: 1.0
+      median: 9.0
+      max: 50.0
+    meaning: zmiennosc objetosci wyrzutowej, wskaznik odpowiedzi na plyny (%)
+  - name: PAPs
+    type: VARCHAR
+    null_pct: 0.07
+    distinct: 412
+    kind: numeric
+    numeric_summary:
+      min: -316.36
+      median: 29.0
+      max: 342.0
+    meaning: cisnienie skurczowe w tetnicy plucnej (mmHg)
+  - name: PAPm
+    type: VARCHAR
+    null_pct: 0.07
+    distinct: 399
+    kind: numeric
+    numeric_summary:
+      min: -316.36
+      median: 21.0
+      max: 327.0
+    meaning: cisnienie srednie w tetnicy plucnej (mmHg)
+  - name: PAPd
+    type: VARCHAR
+    null_pct: 0.07
+    distinct: 404
+    kind: numeric
+    numeric_summary:
+      min: -319.36
+      median: 15.0
+      max: 327.0
+    meaning: cisnienie rozkurczowe w tetnicy plucnej (mmHg)
+  - name: LAPm
+    type: VARCHAR
+    null_pct: 0.92
+    distinct: 441
+    kind: numeric
+    numeric_summary:
+      min: -319.36
+      median: 6.0
+      max: 327.0
+    meaning: cisnienie srednie w lewym przedsionku (mmHg)
+  - name: CO
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 98
+    kind: numeric
+    numeric_summary:
+      min: 0.2
+      median: 3.0
+      max: 87.3
+    meaning: rzut serca / cardiac output (l/min)
+  - name: Cer_ox_r
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 73
+    kind: numeric
+    numeric_summary:
+      min: 15.0
+      median: 61.0
+      max: 95.0
+    meaning: oksymetria mozgowa, polkula prawa (%)
+  - name: Cer_ox_l
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 69
+    kind: numeric
+    numeric_summary:
+      min: 15.0
+      median: 60.0
+      max: 92.0
+    meaning: oksymetria mozgowa, polkula lewa (%)
+  - name: Temp
+    type: VARCHAR
+    null_pct: 9.86
+    distinct: 455
+    kind: numeric
+    numeric_summary:
+      min: -2622.5
+      median: 36.1
+      max: 3701.0
+    meaning: temperatura, kanal 1
+  - name: Temp2
+    type: VARCHAR
+    null_pct: 80.33
+    distinct: 370
+    kind: numeric
+    numeric_summary:
+      min: -2622.1
+      median: 36.0
+      max: 40.7
+    meaning: temperatura, kanal 2
+  - name: TOF
+    type: VARCHAR
+    null_pct: 90.08
+    distinct: 9
+    kind: numeric
+    numeric_summary:
+      min: 1.0
+      median: 4.0
+      max: 650.0
+    meaning: train-of-four, glebokosc zwiotczenia miesniowego (0-4)
+  - name: SBP_FEM
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 228
+    kind: numeric
+    numeric_summary:
+      min: -59.0
+      median: 90.0
+      max: 320.0
+    meaning: cisnienie skurczowe z linii udowej (mmHg)
+  - name: MAP_FEM
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 175
+    kind: numeric
+    numeric_summary:
+      min: -75.0
+      median: 65.0
+      max: 282.0
+    meaning: cisnienie srednie z linii udowej (mmHg)
+  - name: DBP_FEM
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 177
+    kind: numeric
+    numeric_summary:
+      min: -84.0
+      median: 48.0
+      max: 282.0
+    meaning: cisnienie rozkurczowe z linii udowej (mmHg)
+  - name: ICPm
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 225
+    kind: numeric
+    numeric_summary:
+      min: -1400.0
+      median: 10.0
+      max: 9800.0
+    meaning: cisnienie wewnatrzczaszkowe, srednie (mmHg)
+  - name: SBP_ART
+    type: VARCHAR
+    null_pct: 1.08
+    distinct: 463
+    kind: numeric
+    numeric_summary:
+      min: -319.36
+      median: 109.0
+      max: 349.0
+    meaning: cisnienie skurczowe INWAZYJNE, linia tetnicza promieniowa (mmHg)
+  - name: MAP_ART
+    type: VARCHAR
+    null_pct: 0.73
+    distinct: 463
+    kind: numeric
+    numeric_summary:
+      min: -319.36
+      median: 76.0
+      max: 349.0
+    meaning: cisnienie srednie inwazyjne, linia promieniowa (mmHg)
+  - name: DBP_ART
+    type: VARCHAR
+    null_pct: 1.07
+    distinct: 463
+    kind: numeric
+    numeric_summary:
+      min: -319.36
+      median: 58.0
+      max: 349.0
+    meaning: cisnienie rozkurczowe inwazyjne, linia promieniowa (mmHg)
+  - name: CVPm
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 446
+    kind: numeric
+    numeric_summary:
+      min: -319.36
+      median: 10.0
+      max: 349.0
+    meaning: osrodkowe cisnienie zylne, srednie (mmHg)
+- name: sis_ventilator
+  path: sis/patient_ventilator.parquet
+  files: 1
+  rows: 1048575
+  size_mb: 7.8
+  grain: jedna minuta
+  description: 'SIS: respirator i anestetyk wziewny co 1 min. Agent = S/D/I/N.'
+  columns:
+  - name: PID
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 5574
+    kind: id
+  - name: Obs_time
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 384951
+  - name: Agent
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 4
+    kind: vocabulary
+    values:
+    - v: S
+      n: 655042
+    - v: N
+      n: 273563
+    - v: D
+      n: 89140
+    - v: I
+      n: 30830
+    meaning: kod anestetyku wziewnego. S=sewofluran, D=desfluran, I=izofluran, N=brak
+  - name: Agent_Fi
+    type: VARCHAR
+    null_pct: 26.1
+    distinct: 123
+    kind: numeric
+    numeric_summary:
+      min: 0.0
+      median: 2.0
+      max: 30.0
+    meaning: stezenie WDECHOWE anestetyku wziewnego (%)
+  - name: Agent_Et
+    type: VARCHAR
+    null_pct: 26.09
+    distinct: 98
+    kind: numeric
+    numeric_summary:
+      min: 0.1
+      median: 1.7
+      max: 30.0
+    meaning: stezenie KONCOWO-WYDECHOWE anestetyku - odpowiada glebokosci znieczulenia (%)
+  - name: ETC02
+    type: VARCHAR
+    null_pct: 0.87
+    distinct: 2463
+    kind: numeric
+    numeric_summary:
+      min: 0.0
+      median: 34.82
+      max: 243.52
+    meaning: koncowo-wydechowy CO2, kapnometria (mmHg)
+  - name: FIC02
+    type: VARCHAR
+    null_pct: 1.03
+    distinct: 182
+    kind: numeric
+    numeric_summary:
+      min: 0.0
+      median: 0.0
+      max: 320.0
+    meaning: wdechowy CO2 - podwyzszony oznacza zwrotne oddychanie (mmHg)
+  - name: TV
+    type: VARCHAR
+    null_pct: 13.97
+    distinct: 5245
+    kind: numeric
+    numeric_summary:
+      min: 0.0
+      median: 478.0
+      max: 4606.4
+    meaning: objetosc oddechowa / tidal volume (ml)
+  - name: RR
+    type: VARCHAR
+    null_pct: 23.9
+    distinct: 89
+    kind: numeric
+    numeric_summary:
+      min: 0.0
+      median: 12.0
+      max: 90.0
+    meaning: czestosc oddechow (/min)
+  - name: PEEP
+    type: VARCHAR
+    null_pct: 3.23
+    distinct: 471
+    kind: numeric
+    numeric_summary:
+      min: -22.0
+      median: 4.6
+      max: 68.6
+    meaning: dodatnie cisnienie koncowo-wydechowe (cmH2O)
+  - name: PIP
+    type: VARCHAR
+    null_pct: 1.76
+    distinct: 567
+    kind: numeric
+    numeric_summary:
+      min: -15.0
+      median: 19.0
+      max: 95.0
+    meaning: szczytowe cisnienie wdechowe (cmH2O)
+  - name: FIN20
+    type: VARCHAR
+    null_pct: 12.25
+    distinct: 1408
+    kind: numeric
+    numeric_summary:
+      min: 0.0
+      median: 0.0
+      max: 762.0
+    meaning: wdechowy podtlenek azotu N2O (%) - mimo zapisu "N20" chodzi o N2O
+  - name: ETN20
+    type: VARCHAR
+    null_pct: 12.25
+    distinct: 1407
+    kind: numeric
+    numeric_summary:
+      min: 0.0
+      median: 0.0
+      max: 749.0
+    meaning: koncowo-wydechowy podtlenek azotu N2O (%)
+  - name: FI02
+    type: VARCHAR
+    null_pct: 1.02
+    distinct: 852
+    kind: numeric
+    numeric_summary:
+      min: 0.0
+      median: 49.0
+      max: 104.0
+    meaning: wdechowy tlen FiO2 (%)
+  - name: ET02
+    type: VARCHAR
+    null_pct: 1.03
+    distinct: 903
+    kind: numeric
+    numeric_summary:
+      min: 0.0
+      median: 45.0
+      max: 104.0
+    meaning: koncowo-wydechowy tlen (%)
+- name: sis_medication
+  path: sis/patient_medication.parquet
+  files: 1
+  rows: 373852
+  size_mb: 3.2
+  grain: jedno podanie
+  description: 'SIS: leki srodoperacyjne. End_time => wlew.'
+  columns:
+  - name: PID
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 19001
+  - name: Start_time
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 243289
+  - name: End_time
+    type: VARCHAR
+    null_pct: 93.73
+    distinct: 20255
+    meaning: wypelniony => wlew ciagly, a Dose to dawka SKUMULOWANA za okno; pusty => bolus
+  - name: Dose
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 12475
+  - name: Drug_name
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 178
+    kind: vocabulary
+    top_values:
+    - v: Fentanyl
+      n: 55686
+    - v: Propofol
+      n: 32347
+    - v: Phenylephrine
+      n: 29990
+    - v: Plasmalyte
+      n: 20781
+    - v: Ephedrine
+      n: 18363
+    - v: Vecuronium
+      n: 16106
+    - v: Midazolam
+      n: 15552
+    - v: Ondansetron
+      n: 14211
+    - v: Lidocaine
+      n: 13943
+    - v: Lactated ringers
+      n: 12463
+    - v: Glycopyrrolate
+      n: 11191
+    - v: Dexamethasone
+      n: 10841
+    - v: Rocuronium
+      n: 10740
+    - v: Hydromorphone
+      n: 10063
+    - v: Cefazolin
+      n: 10018
+  - name: Drug_units
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 10
+    kind: vocabulary
+    values:
+    - v: mg
+      n: 217941
+    - v: mcg
+      n: 97082
+    - v: mL
+      n: 46040
+    - v: units
+      n: 11588
+    - v: mEq
+      n: 602
+    - v: puffs
+      n: 572
+    - v: spray
+      n: 14
+    - v: drops
+      n: 9
+    - v: pack
+      n: 3
+    - v: tablet
+      n: 1
+- name: sis_input_output
+  path: sis/patient_input_output.parquet
+  files: 1
+  rows: 100993
+  size_mb: 0.8
+  grain: jedno zdarzenie
+  description: 'SIS: plyny wejscie/wyjscie.'
+  columns:
+  - name: PID
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 18267
+  - name: Type
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 51
+    kind: vocabulary
+    values:
+    - v: Urine
+      n: 32561
+    - v: Plasmalyte
+      n: 20555
+    - v: Ebl
+      n: 17253
+    - v: Lactated ringers
+      n: 12537
+    - v: Sodium chloride 0.9%
+      n: 6291
+    - v: Albumin human 5%
+      n: 4787
+    - v: PRBC
+      n: 3178
+    - v: Fresh frozen plasma
+      n: 1412
+    - v: D5W
+      n: 874
+    - v: Platelets
+      n: 516
+    - v: Cell saver blood
+      n: 265
+    - v: Cryoprecipitate
+      n: 159
+    - v: Dextrose 50%
+      n: 80
+    - v: TPN
+      n: 63
+    - v: Dextrose 5% 0.9 ns
+      n: 57
+    - v: Dextrose 5% 0.45 ns
+      n: 53
+    - v: Sodium chloride 3%
+      n: 49
+    - v: Gastric contents
+      n: 38
+    - v: 3%NS
+      n: 30
+    - v: Albumin human 25%
+      n: 29
+    - v: Dextrose 10%
+      n: 24
+    - v: Saline 3%
+      n: 21
+    - v: Dextrose 5% lr
+      n: 21
+    - v: D10halfNS
+      n: 18
+    - v: Dextrose 5%
+      n: 18
+  - name: Volume
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 1046
+    kind: numeric
+    numeric_summary:
+      min: -20000.0
+      median: 1.0
+      max: 12515.0
+  - name: IO_datetime
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 85420
+- name: sis_labs
+  path: sis/patient_labs.parquet
+  files: 1
+  rows: 14733
+  size_mb: 0.2
+  grain: jeden wynik
+  description: 'SIS: badania laboratoryjne.'
+  columns:
+  - name: PID
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 3476
+    kind: id
+  - name: Obs_time
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 14550
+  - name: Na
+    type: VARCHAR
+    null_pct: 46.69
+    distinct: 62
+    kind: numeric
+    numeric_summary:
+      min: 4.0
+      median: 139.0
+      max: 1445.0
+  - name: K
+    type: VARCHAR
+    null_pct: 46.7
+    distinct: 65
+    kind: numeric
+    numeric_summary:
+      min: 0.1
+      median: 3.9
+      max: 304.0
+  - name: Ca
+    type: VARCHAR
+    null_pct: 46.7
+    distinct: 86
+    kind: numeric
+    numeric_summary:
+      min: 0.1
+      median: 4.5
+      max: 434.0
+  - name: Gluc
+    type: VARCHAR
+    null_pct: 43.77
+    distinct: 390
+    kind: numeric
+    numeric_summary:
+      min: 3.0
+      median: 145.0
+      max: 2458.0
+  - name: Ph
+    type: VARCHAR
+    null_pct: 46.49
+    distinct: 91
+    kind: numeric
+    numeric_summary:
+      min: 3.36
+      median: 7.37
+      max: 7034.0
+  - name: PCO2
+    type: VARCHAR
+    null_pct: 46.56
+    distinct: 460
+    kind: numeric
+    numeric_summary:
+      min: 1.6
+      median: 40.0
+      max: 428.0
+  - name: PO2
+    type: VARCHAR
+    null_pct: 46.7
+    distinct: 540
+    kind: numeric
+    numeric_summary:
+      min: 1.0
+      median: 164.0
+      max: 628.0
+  - name: BE
+    type: VARCHAR
+    null_pct: 87.69
+    distinct: 30
+    kind: numeric
+    numeric_summary:
+      min: 1.0
+      median: 2.0
+      max: 121.0
+  - name: HCO3
+    type: VARCHAR
+    null_pct: 46.64
+    distinct: 276
+    kind: numeric
+    numeric_summary:
+      min: 0.8
+      median: 23.0
+      max: 266.3
+  - name: HgB
+    type: VARCHAR
+    null_pct: 45.8
+    distinct: 146
+    kind: numeric
+    numeric_summary:
+      min: 1.4
+      median: 10.0
+      max: 908.0
+- name: sis_a_line
+  path: sis/patient_a_line.parquet
+  files: 1
+  rows: 2989
+  size_mb: 0.0
+  grain: jedna linia tetnicza
+  description: 'SIS: czas, miejsce i strona zalozenia linii tetniczej.'
+  columns:
+  - name: PID
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 2951
+    kind: id
+  - name: PlacementTime
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 2928
+    kind: timestamp
+    range_month:
+    - 2015-11
+    - 2021-05
+  - name: Location
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 5
+    kind: vocabulary
+    values:
+    - v: unknown
+      n: 2021
+    - v: radial
+      n: 885
+    - v: femoral
+      n: 48
+    - v: brachial
+      n: 32
+    - v: dorsalis
+      n: 3
+  - name: Laterality
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 3
+    kind: vocabulary
+    values:
+    - v: unknown
+      n: 2090
+    - v: left
+      n: 487
+    - v: right
+      n: 412
+- name: sis_procedure_events
+  path: sis/patient_procedure_events.parquet
+  files: 1
+  rows: 40801
+  size_mb: 0.4
+  grain: jedno zdarzenie
+  description: 'SIS: zdarzenia srodoperacyjne.'
+  columns:
+  - name: PID
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 18836
+  - name: Event_time
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 39070
+  - name: Event_name
+    type: VARCHAR
+    null_pct: 0.0
+    distinct: 18
+    kind: vocabulary
+    values:
+    - v: Extubation
+      n: 15258
+    - v: Intubation
+      n: 15007
+    - v: MD Handoff
+      n: 4732
+    - v: Sedation
+      n: 2343
+    - v: LMA
+      n: 1675
+    - v: TQ Up
+      n: 911
+    - v: CPBP On
+      n: 197
+    - v: Spinal
+      n: 181
+    - v: CPBP Off
+      n: 178
+    - v: Mayfield
+      n: 165
+    - v: Aortic CC
+      n: 99
+    - v: CSE
+      n: 31
+    - v: Epidural
+      n: 8
+    - v: CPR
+      n: 5
+    - v: ANH In
+      n: 3
+    - v: Circ Arrest
+      n: 3
+    - v: ANH out
+      n: 3
+    - v: Defib
+      n: 2

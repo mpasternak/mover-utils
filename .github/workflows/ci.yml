@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pytest ruff
+      - name: Lint
+        run: ruff check . && ruff format --check .
+      - name: Tests
+        run: pytest -q
+
+  no-patient-data:
+    # Katalog opisuje strukture zbioru objetego DUA. Ten job pilnuje, zeby nie
+    # przenikaly do niego wartosci z rekordow pacjentow.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Brak identyfikatorow przypadkow (16 hex)
+        run: |
+          if grep -rEn '\b[0-9a-f]{16}\b' src/descriptions/; then
+            echo "::error::identyfikator w opisach"; exit 1
+          fi
+      - name: Brak pelnych znacznikow czasu poza polem generated
+        run: |
+          if grep -rEn '[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}' src/descriptions/; then
+            echo "::error::pelny znacznik czasu w opisach"; exit 1
+          fi
+      - name: Brak plikow z danymi
+        run: |
+          if git ls-files | grep -Ei '\.(parquet|csv|tar\.gz)$'; then
+            echo "::error::plik z danymi w repozytorium"; exit 1
+          fi
